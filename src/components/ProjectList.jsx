@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
-import { title, subtitle, allRepositories, projects } from '../data/projects.config.json'
+import resume from '../data/resume.json'
+import { getProjects } from '../lib/projects'
 import ProjectLinks from './ProjectLinks'
+
+const { title, subtitle, allRepositories } = resume.home.projects
+const projects = getProjects().filter((project) => !project.draft)
 
 export default function ProjectList({ heading: Heading = 'h2' }) {
   return (
@@ -14,13 +18,13 @@ export default function ProjectList({ heading: Heading = 'h2' }) {
 
         <div className="projects-grid">
           {projects.map((project, i) => (
-            <div key={project.name} className={`project-card reveal-on-scroll delay-${(i % 3) + 1}`}>
+            <div key={project.slug} className={`project-card reveal-on-scroll delay-${(i % 3) + 1}`}>
               <div className="project-card-body">
                 <div className="project-card-top">
-                  <h3 className="project-name"><Link to={`/projects/${project.slug}`}>{project.name}</Link></h3>
+                  <h3 className="project-name"><Link to={`/projects/${project.slug}`}>{project.title}</Link></h3>
                 </div>
 
-                <p className="project-desc">{project.description}</p>
+                <p className="project-desc">{project.oneLiner}</p>
 
                 <ProjectLinks project={project} />
               </div>

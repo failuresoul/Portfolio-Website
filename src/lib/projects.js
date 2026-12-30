@@ -1,0 +1,37 @@
+import config from '../data/projects.config.json'
+import isFilled from '../data/isFilled'
+import { getRepo } from './github'
+
+const repoUrl = (name) => `https://github.com/failuresoul/${name}`
+
+// Joins one config entry with its GitHub repo. Anything set in the config wins.
+function merge(entry) {
+  const repo = isFilled(entry.repo) ? getRepo(entry.repo) : undefined
+  return {
+    ...entry,
+    links: { ...entry.links, demo: entry.links.demo ?? repo?.homepage ?? null },
+    repoLinks: isFilled(entry.repo)
+      ? [
+          { label: entry.repoLabel ?? 'GitHub', url: repoUrl(entry.repo) },
+          ...(entry.moreRepos ?? []).map(({ label, repo: name }) => ({ label, url: repoUrl(name) })),
+        ]
+      : [],
+    language: repo?.language ?? null,
+    topics: repo?.topics ?? [],
+    stars: repo?.stargazers_count ?? null,
+    updatedAt: repo?.pushed_at ?? null,
+    // Entries without a description are kept in the list but not shown on the site
+    draft: !isFilled(entry.oneLiner),
+  }
+}
+
+const projects = config.map(merge)
+
+// Every project in config order, drafts included. scripts/fetch-github.mjs logs missing repos during the build.
+export function getProjects() {
+  return projects
+}
+
+export function getProject(slug) {
+  return projects.find((project) => project.slug === slug)
+}

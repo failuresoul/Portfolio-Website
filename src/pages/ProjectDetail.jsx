@@ -1,21 +1,22 @@
 import { Link, useParams } from 'react-router-dom'
 import ProjectLinks from '../components/ProjectLinks'
-import { projects } from '../data/projects.config.json'
+import { getProject } from '../lib/projects'
 import usePageTitle from '../usePageTitle'
 import NotFound from './NotFound'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const project = projects.find((item) => item.slug === slug)
-  usePageTitle(project ? project.name : 'Page not found')
+  const project = getProject(slug)
+  const found = project && !project.draft
+  usePageTitle(found ? project.title : 'Page not found')
 
-  if (!project) return <NotFound />
+  if (!found) return <NotFound />
 
   return (
     <article className="section projects-section">
       <div className="container">
-        <h1 className="projects-section-big-title">{project.name}</h1>
-        <p className="projects-section-sub">{project.description}</p>
+        <h1 className="projects-section-big-title">{project.title}</h1>
+        <p className="projects-section-sub">{project.oneLiner}</p>
         <div className="project-card-body">
           <ProjectLinks project={project} />
         </div>

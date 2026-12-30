@@ -759,6 +759,14 @@
           "href": "mailto:nurulabsarshadik65@gmail.com"
         }
       ]
+    },
+    "projects": {
+      "title": "Featured Projects",
+      "subtitle": "Real-world applications ranging from competitive programming judges to robotics control systems",
+      "allRepositories": {
+        "label": "View All Repositories →",
+        "url": "https://github.com/failuresoul"
+      }
     }
   }
 }

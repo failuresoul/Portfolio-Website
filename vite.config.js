@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -22,9 +24,30 @@ function styleguide() {
   }
 }
 
+const dataFile = (name) => fileURLToPath(new URL(`./src/data/${name}`, import.meta.url))
+
+// Provides the output of scripts/fetch-github.mjs to src/lib/github.js as two modules, so the long
+// READMEs are only downloaded when a page needs them. A fresh clone has only the snapshot.
+function githubData() {
+  const ids = ['#github-data', '#github-readmes']
+  return {
+    name: 'github-data',
+    resolveId: (id) => (ids.includes(id) ? `\0${id}` : undefined),
+    load(id) {
+      if (!ids.includes(id.slice(1))) return
+      const file = [dataFile('github.generated.json'), dataFile('github.snapshot.json')].find(existsSync)
+      const { repos } = file ? JSON.parse(readFileSync(file, 'utf8')) : { repos: [] }
+      const data = id.endsWith('readmes')
+        ? Object.fromEntries(repos.filter((repo) => repo.readme).map((repo) => [repo.name.toLowerCase(), repo.readme]))
+        : { repos: repos.map(({ readme, ...repo }) => ({ ...repo, hasReadme: Boolean(readme) })) }
+      return `export default ${JSON.stringify(data)}`
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), styleguide()],
+  plugins: [react(), styleguide(), githubData()],
   define: {
     // Shown in the footer as "Last updated"
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),

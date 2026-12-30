@@ -83,6 +83,8 @@ Portfolio/
 ├── public/
 │   ├── _redirects           # Netlify: serve index.html for every route
 │   └── favicon.svg
+├── scripts/
+│   └── fetch-github.mjs     # Fetches GitHub data at build time
 ├── src/
 │   ├── assets/              # Profile image, logos
 │   ├── components/
@@ -140,6 +142,16 @@ npm run build
 ```
 
 Output is placed in the `dist/` folder, ready to deploy on Vercel, Netlify, or any static host.
+
+### GitHub Data
+
+```bash
+npm run data                  # fetch repo data into src/data/github.generated.json
+npm run data -- --snapshot    # also update the committed fallback
+```
+
+This also runs before every build. If GitHub cannot be reached, the build uses `src/data/github.snapshot.json`.
+Copy `.env.example` to `.env` and add a `GITHUB_TOKEN` to avoid the low rate limit.
 
 ### Preview Production Build
 
