@@ -1,3 +1,4 @@
+import isFilled from '../data/isFilled'
 import publications from '../data/publications.json'
 
 // Also the order of the groups on the research page. A new status must be added here to be shown.
@@ -15,4 +16,11 @@ export function getTopPublications(count) {
   return getPublicationGroups()
     .flatMap((group) => group.items)
     .slice(0, count)
+}
+
+// "In preparation · ECCE · 2027", without parts that are still a TODO
+export function getPublicationMeta({ status, venue, year }) {
+  // Some venue names already contain the year
+  const yearInVenue = isFilled(venue) && venue.includes(year)
+  return [status, venue, yearInVenue ? null : year].filter(isFilled).join(' · ')
 }

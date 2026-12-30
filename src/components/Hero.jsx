@@ -22,6 +22,7 @@ export default function Hero() {
         <div className={styles.actions}>
           <Button to="/projects">View projects</Button>
           <Button to="/resume" variant="secondary">Resume</Button>
+          <Button href={resume.pdf} variant="secondary" download>Download PDF</Button>
         </div>
 
         <ul className={styles.links}>

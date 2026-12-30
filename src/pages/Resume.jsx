@@ -1,136 +1,162 @@
-import resume from '../data/resume.json'
-import isFilled from '../data/isFilled'
-import { getCpProfiles } from '../lib/cp'
+import { Fragment } from 'react'
+import Button from '../components/Button'
 import PageMeta from '../components/PageMeta'
+import experience from '../data/experience.json'
+import isFilled from '../data/isFilled'
+import resume from '../data/resume.json'
+import { getCpProfiles } from '../lib/cp'
+import { getProject } from '../lib/projects'
+import { getPublicationGroups, getPublicationMeta } from '../lib/publications'
+import styles from './Resume.module.css'
 
+// Only the summary, education, skills, languages and the choice of projects are written for the CV.
+// Everything else comes from the same files as the rest of the site.
+const projects = resume.cvProjects.map(getProject)
+const publications = getPublicationGroups().flatMap((group) => group.items)
 const cpProfiles = getCpProfiles().filter((profile) => ['Codeforces', 'CodeChef'].includes(profile.platform))
 
-function printResume() {
-  // Force desktop-width viewport so mobile/tablet prints like a laptop
-  const viewportMeta = document.querySelector('meta[name="viewport"]')
-  const originalContent = viewportMeta ? viewportMeta.content : 'width=device-width, initial-scale=1.0'
+const projectPaths = resume.cvProjects.map((slug) => `/projects/${slug}`)
+// A role that belongs to a listed project is already covered there
+const entries = experience.filter((entry) => isFilled(entry.title) && !projectPaths.includes(entry.link))
+const roles = entries.filter((entry) => entry.type !== 'Competition')
+const competitions = entries.filter((entry) => entry.type === 'Competition')
 
-  if (viewportMeta) {
-    viewportMeta.content = 'width=1200, initial-scale=1.0'
-  }
-
-  // Small delay to let the browser reflow at the new width before printing
-  setTimeout(() => {
-    window.print()
-    // Restore original viewport after print dialog opens
-    setTimeout(() => {
-      if (viewportMeta) {
-        viewportMeta.content = originalContent
-      }
-    }, 1500)
-  }, 300)
-}
+const join = (parts, separator = ' · ') => parts.filter(isFilled).join(separator)
+const withoutProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 function Section({ title, children }) {
   return (
-    <section className="cv-section">
-      <h2 className="cv-section-heading">{title}</h2>
-      <hr className="cv-rule" />
+    <section className={styles.section}>
+      <h2>{title}</h2>
       {children}
     </section>
   )
 }
 
-function Entry({ title, date, subtitle, note, links = [], bullets = [] }) {
+function Entry({ title, date, meta, url, children }) {
   return (
-    <div className="cv-entry">
-      <div className="cv-entry-row">
-        <h3 className="cv-entry-org">{title}</h3>
-        {isFilled(date) && <span className="cv-entry-date">{date}</span>}
+    <div className={styles.entry}>
+      <div className={styles.head}>
+        <h3>{title}</h3>
+        {date && <p className={styles.date}>{date}</p>}
       </div>
-      <div className="cv-entry-row">
-        <span className="cv-entry-sub">{subtitle}</span>
-        {note && <span className="cv-entry-sub cv-right">{note}</span>}
-        {links.length > 0 && (
-          <span className="cv-entry-links">
-            {links.map((link) => (
-              <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
-            ))}
-          </span>
-        )}
-      </div>
-      {bullets.length > 0 && (
-        <ul className="cv-bullets">
-          {bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-        </ul>
+      {(meta || url) && (
+        <p className={styles.meta}>
+          {meta}
+          {meta && url && ' · '}
+          {url && <a href={url}>{withoutProtocol(url)}</a>}
+        </p>
       )}
+      {children}
     </div>
   )
 }
 
+function Authors({ names }) {
+  return names.map((name, i) => (
+    <Fragment key={name}>
+      {i > 0 && ', '}
+      {name === resume.name ? <strong>{name}</strong> : name}
+    </Fragment>
+  ))
+}
+
 export default function Resume() {
   return (
-    <div className="cv-page">
+    <article className={styles.cv}>
       <PageMeta title="Resume" />
-      <div className="cv-action-bar no-print">
-        <div className="cv-action-inner">
-          <button className="cv-print-btn" onClick={printResume}>Print or save as PDF</button>
-        </div>
-      </div>
 
-      <article className="cv-paper" id="resume-content">
-        <div className="cv-header">
-          <h1 className="cv-name">{resume.name}</h1>
-          <div className="cv-contacts">
-            <a href={`mailto:${resume.email}`}>{resume.email}</a>
-            <a href={resume.phone.href}>{resume.phone.label}</a>
-            <span>{resume.address}</span>
-          </div>
-          <div className="cv-contacts cv-profiles">
-            {resume.profiles.map((profile) => (
-              <a key={profile.url} href={profile.url} target="_blank" rel="noopener noreferrer">{profile.label}</a>
-            ))}
-          </div>
-        </div>
-
-        <Section title="Summary">
-          <p className="cv-skill-line">{resume.summary}</p>
-        </Section>
-
-        <Section title="Education">
-          {resume.education.map((item) => <Entry key={item.title} {...item} />)}
-        </Section>
-
-        <Section title="Research">
-          {resume.research.map((item) => <Entry key={item.title} {...item} />)}
-        </Section>
-
-        <Section title="Selected projects">
-          {resume.projects.map((item) => <Entry key={item.title} {...item} />)}
-        </Section>
-
-        <Section title="Technical skills">
-          {resume.skills.map((group) => (
-            <p key={group.label} className="cv-skill-line"><strong>{group.label}:</strong> {group.items}</p>
+      <header className={styles.header}>
+        <h1>{resume.name}</h1>
+        <p>
+          <a href={`mailto:${resume.email}`}>{resume.email}</a> · <a href={resume.phone.href}>{resume.phone.label}</a>{' '}
+          · {resume.address}
+        </p>
+        <p>
+          {resume.profiles.map((url, i) => (
+            <Fragment key={url}>
+              {i > 0 && ' · '}
+              <a href={url}>{withoutProtocol(url)}</a>
+            </Fragment>
           ))}
-        </Section>
+        </p>
+        <div className={styles.download}>
+          <Button href={resume.pdf} download>Download PDF</Button>
+        </div>
+      </header>
 
-        <Section title="Achievements">
-          <ul className="cv-bullets">
-            {resume.achievements.map((item) => (
-              <li key={item.title}><strong>{item.title}:</strong> {item.detail}</li>
-            ))}
-            {cpProfiles.map((profile) => (
-              <li key={profile.platform}>
-                <strong>{profile.platform}:</strong> max rating {profile.maxRating}, {profile.solved} problems solved
-              </li>
-            ))}
-          </ul>
-        </Section>
+      <Section title="Summary">
+        <p>{resume.summary}</p>
+      </Section>
 
-        <Section title="Leadership">
-          {resume.leadership.map((item) => <Entry key={item.title} {...item} />)}
-        </Section>
+      <Section title="Education">
+        {resume.education.map((item) => (
+          <Entry key={item.school} title={item.school} date={join([item.start, item.end], ' – ')} meta={join([item.degree, item.grade])} />
+        ))}
+      </Section>
 
-        <Section title="Languages">
-          <p className="cv-skill-line">{resume.languages}</p>
-        </Section>
-      </article>
-    </div>
+      <Section title="Research">
+        {publications.map((item) => {
+          const authors = item.authors.filter(isFilled)
+          return (
+            <Entry key={item.id} title={item.title} meta={getPublicationMeta(item)} url={item.links.code}>
+              {authors.length > 0 && <p><Authors names={authors} /></p>}
+              {isFilled(item.summary) && <p>{item.summary}</p>}
+            </Entry>
+          )
+        })}
+      </Section>
+
+      <Section title="Projects">
+        {projects.map((project) => (
+          <Entry
+            key={project.slug}
+            title={project.title}
+            date={isFilled(project.period) && project.period}
+            meta={join([project.role, project.stack.join(', ')])}
+            url={project.repoLinks[0]?.url}
+          >
+            <p>{project.oneLiner}</p>
+            <ul>
+              {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+            </ul>
+          </Entry>
+        ))}
+      </Section>
+
+      <Section title="Skills">
+        {resume.skills.map((group) => (
+          <p key={group.label}><strong>{group.label}:</strong> {group.items}</p>
+        ))}
+      </Section>
+
+      <Section title="Leadership and activities">
+        {roles.map((entry) => (
+          <Entry key={entry.org} title={`${entry.title}, ${entry.org}`} date={join([entry.start, entry.end], ' – ')}>
+            {isFilled(entry.summary) && <p>{entry.summary}</p>}
+          </Entry>
+        ))}
+      </Section>
+
+      <Section title="Competitions">
+        <ul>
+          {competitions.map((entry) => (
+            <li key={entry.org}>
+              {entry.title}, {entry.org}
+              {isFilled(entry.start) && ` (${join([entry.start, entry.end], ' – ')})`}
+            </li>
+          ))}
+          {cpProfiles.map((profile) => (
+            <li key={profile.platform}>
+              {profile.platform}: max rating {profile.maxRating}, {profile.solved} problems solved
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Languages">
+        <p>{resume.languages}</p>
+      </Section>
+    </article>
   )
 }

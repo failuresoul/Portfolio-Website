@@ -1,5 +1,6 @@
 import isFilled from '../data/isFilled'
 import resume from '../data/resume.json'
+import { getPublicationMeta } from '../lib/publications'
 import page from '../styles/page.module.css'
 import styles from './PublicationList.module.css'
 
@@ -20,16 +21,13 @@ function Authors({ names }) {
 
 function Publication({ item }) {
   const authors = item.authors.filter(isFilled)
-  // Some venue names already contain the year
-  const year = isFilled(item.venue) && item.venue.includes(item.year) ? null : item.year
-  const meta = [item.status, item.venue, year].filter(isFilled).join(' · ')
   const links = Object.keys(linkLabels).filter((key) => isFilled(item.links[key]))
 
   return (
     <li className={styles.item}>
       <h3 className={styles.title}>{item.title}</h3>
       {authors.length > 0 && <Authors names={authors} />}
-      <p className={styles.meta}>{meta}</p>
+      <p className={styles.meta}>{getPublicationMeta(item)}</p>
       {isFilled(item.summary) && <p>{item.summary}</p>}
       {item.tags.length > 0 && <p className={styles.tags}>{item.tags.join(', ')}</p>}
       {links.length > 0 && (

@@ -10,7 +10,8 @@
     "prebuild": "node scripts/fetch-github.mjs && node scripts/fetch-cp.mjs && node scripts/list-todos.mjs",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cv:pdf": "vite build && node scripts/build-cv.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
     "oxlint": "^1.79.0",
+    "playwright": "^1.66.1",
     "vite": "^8.2.2"
   }
 }

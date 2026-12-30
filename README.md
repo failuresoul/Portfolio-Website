@@ -84,6 +84,7 @@ Portfolio/
 ├── scripts/
 │   ├── fetch-github.mjs     # Fetches GitHub data at build time
 │   ├── fetch-cp.mjs         # Fetches competitive programming numbers
+│   ├── build-cv.mjs         # Prints /resume to the CV PDF
 │   └── list-todos.mjs       # Lists missing facts (TODO) in the data files
 ├── src/
 │   ├── assets/              # Profile image, logos
@@ -154,6 +155,14 @@ npm run data:cp               # the same for competitive programming numbers
 
 This also runs before every build. If a service cannot be reached, the build uses `src/data/*.snapshot.json`.
 Copy `.env.example` to `.env` and add a `GITHUB_TOKEN` to avoid the low rate limit.
+
+### CV as PDF
+
+```bash
+npm run cv:pdf    # prints /resume to public/Nurul_Absar_Shadik_CV.pdf
+```
+
+Run it after changing the data and commit the PDF. Netlify does not run it.
 
 ### Preview Production Build
 

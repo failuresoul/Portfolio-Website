@@ -1,0 +1,174 @@
+.cv {
+  max-width: calc(760px + 2 * var(--space-4));
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-16);
+  line-height: var(--leading-body);
+}
+
+.cv :is(h1, h2, h3) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.cv h1 {
+  font-size: var(--size-36);
+}
+
+.cv h2 {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: var(--size-22);
+}
+
+.cv h3 {
+  font-size: var(--size-16);
+  line-height: 1.4;
+}
+
+.cv ul {
+  padding-left: var(--space-4);
+}
+
+.cv a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cv a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.header {
+  display: grid;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.cv .download a {
+  color: var(--color-on-accent);
+  text-decoration: none;
+}
+
+.download {
+  margin-top: var(--space-2);
+}
+
+.section {
+  margin-top: var(--space-8);
+}
+
+.entry + .entry {
+  margin-top: var(--space-4);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+.date {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-code);
+  font-size: var(--size-12);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--size-14);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .cv {
+    padding-block: var(--space-16);
+  }
+
+  .head {
+    flex-wrap: nowrap;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+/* The header, footer and page background are hidden by the layout's own print styles */
+@media print {
+  .cv {
+    max-width: none;
+    padding: 0;
+    background: none;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  .cv,
+  .cv :is(a, .meta, .date) {
+    color: #000;
+  }
+
+  .cv a {
+    text-decoration: none;
+  }
+
+  .cv h1 {
+    font-size: 20pt;
+  }
+
+  .cv h2 {
+    margin-bottom: 4pt;
+    padding-bottom: 1pt;
+    border-color: #000;
+    font-size: 12pt;
+    break-after: avoid;
+  }
+
+  .cv h3 {
+    font-size: 10pt;
+  }
+
+  .meta {
+    font-size: 9pt;
+  }
+
+  .date {
+    font-family: var(--font-body);
+    font-size: 9pt;
+  }
+
+  .header {
+    gap: 1pt;
+  }
+
+  .download {
+    display: none;
+  }
+
+  .section {
+    margin-top: 9pt;
+  }
+
+  .head {
+    flex-wrap: nowrap;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
+
+  .entry + .entry {
+    margin-top: 5pt;
+  }
+}
