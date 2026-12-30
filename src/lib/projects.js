@@ -12,7 +12,7 @@ function merge(entry) {
     links: { ...entry.links, demo: entry.links.demo ?? repo?.homepage ?? null },
     repoLinks: isFilled(entry.repo)
       ? [
-          { label: entry.repoLabel ?? 'GitHub', url: repoUrl(entry.repo) },
+          { label: entry.repoLabel ?? 'Code', url: repoUrl(entry.repo) },
           ...(entry.moreRepos ?? []).map(({ label, repo: name }) => ({ label, url: repoUrl(name) })),
         ]
       : [],
@@ -34,4 +34,14 @@ export function getProjects() {
 
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug)
+}
+
+// Projects to show on the site: featured ones first in config order, then the rest by latest update
+export function getListedProjects() {
+  const listed = projects.filter((project) => !project.draft)
+  const byUpdate = (a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')
+  return [
+    ...listed.filter((project) => project.featured),
+    ...listed.filter((project) => !project.featured).sort(byUpdate),
+  ]
 }

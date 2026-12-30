@@ -1,0 +1,81 @@
+/* Shared layout and text styles for pages built with the new tokens */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: calc(var(--content-width) + 2 * var(--space-4));
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--leading-body);
+}
+
+.title,
+.heading {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.title {
+  font-size: var(--size-36);
+}
+
+.heading {
+  font-size: var(--size-28);
+}
+
+.subheading {
+  font-family: var(--font-body);
+  font-size: var(--size-22);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.lead {
+  max-width: 65ch;
+  font-size: var(--size-18);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--size-14);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 70ch;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.bullets {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+}
+
+.link {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--color-accent-hover);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .page {
+    max-width: calc(var(--content-width) + 2 * var(--space-6));
+    padding: var(--space-16) var(--space-6);
+  }
+}

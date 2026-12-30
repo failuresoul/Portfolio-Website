@@ -348,10 +348,10 @@
   {
     "slug": "fitconnectpro",
     "repo": "FitConnectPro_Android",
-    "repoLabel": "Android",
+    "repoLabel": "Code (Android)",
     "moreRepos": [
       {
-        "label": "Desktop",
+        "label": "Code (Desktop)",
         "repo": "FitConnectPro_desktop"
       }
     ],
