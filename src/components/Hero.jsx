@@ -16,7 +16,7 @@ export default function Hero() {
         <h1 className={styles.name}>{resume.name}</h1>
         <p className={styles.intro}>{resume.home.intro}</p>
         <p className={styles.now}>
-          <span className={styles.nowLabel}>Currently:</span> {now[0]}
+          <span className={styles.nowLabel}>Currently:</span> {now[0].text}
         </p>
 
         <div className={styles.actions}>

@@ -28,7 +28,7 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 | Section | Description |
 |---|---|
 | **Hero** | Name, short introduction, current work, links and photo |
-| **About** | Personal narrative, research identity card, competitive programming profiles, and research focus grid |
+| **About** | Short introduction, current work and competitive programming profiles |
 | **Education** | Academic timeline at KUET |
 | **Skills** | Interactive 28-node Canvas constellation star map — hover any node to highlight its connections |
 | **Projects** | Project cards with tech stacks and GitHub links |
@@ -89,7 +89,7 @@ Portfolio/
 │   │   ├── Layout.jsx       # Header, page content, footer
 │   │   ├── Header.jsx       # Navigation, theme toggle, mobile menu
 │   │   ├── Hero.jsx         # Name, introduction, links and photo
-│   │   ├── About.jsx        # Narrative, identity card, research focus grid
+│   │   ├── About.jsx        # Introduction and profile links; Now.jsx lists current work
 │   │   ├── Education.jsx    # Academic timeline
 │   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)
 │   │   ├── Readme.jsx       # Renders a sanitized GitHub README
