@@ -49,14 +49,6 @@
   gap: var(--space-4);
 }
 
-.entry {
-  display: grid;
-  gap: var(--space-3);
-  max-width: 70ch;
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
-
 .bullets {
   display: grid;
   gap: var(--space-2);

@@ -1,159 +1,112 @@
-{
-  "title": "Club & Activities",
-  "subtitle": "Leadership roles, hardware innovation, AI communities, and competitive programming contest management",
-  "roles": [
-    {
-      "role": "Assistant General Secretary",
-      "organization": "KMiNDs | KUET Machine Intelligence and Data Science Community",
-      "period": "2026 – Present",
-      "logo": "kminds_logo.png",
-      "color": "#00d2ff",
-      "category": "Organizing Committee",
-      "desc": "Serving on the Organizing Committee as Assistant General Secretary of KMiNDs (KUET Machine Intelligence and Data Science Community). Driving workshops, AI study circles, competitive machine learning sessions, and data science community initiatives.",
-      "tags": [
-        "AI/ML",
-        "Data Science",
-        "Community Leadership",
-        "Workshops"
-      ]
-    },
-    {
-      "role": "Batch Representative (2K22)",
-      "organization": "HACK — Hardware Acceleration Club of KUET",
-      "period": "2026 – Present",
-      "logo": "hack_logo.png",
-      "color": "#00b4d8",
-      "category": "Organizing Committee",
-      "desc": "Serving on the Organizing Committee as Batch Representative for 2K22 at HACK (Hardware Acceleration Club of KUET). Coordinating embedded hardware events, robotics acceleration, Arduino/microcontroller sessions, and technical collaboration.",
-      "tags": [
-        "Hardware Acceleration",
-        "Robotics",
-        "Embedded Systems",
-        "Batch 2K22"
-      ]
-    },
-    {
-      "role": "Assistant Contest Manager",
-      "organization": "SGIPC — Special Group Interested in Programming Contest",
-      "period": "2026 – Present",
-      "logo": "sgipc_logo.png",
-      "color": "#a855f7",
-      "category": "Organizing Committee",
-      "desc": "Serving on the Organizing Committee as Assistant Contest Manager at SGIPC (Special Group Interested in Programming Contest). Coordinating judge systems, contest logistics, test case verification, live scoreboards, and contestant support.",
-      "tags": [
-        "Competitive Programming",
-        "Contest Management",
-        "Problem Setting",
-        "Judge Systems"
-      ]
-    },
-    {
-      "role": "Event Coordinator",
-      "organization": "IEEE Computer Society, KUET Student Branch",
-      "period": "TODO: start and end dates",
-      "logo": "ieee_cs_logo.png",
-      "color": "#faa41a",
-      "category": "Event Management",
-      "desc": "Serving as Event Coordinator at the IEEE Computer Society, KUET Student Branch. Coordinating the events of the student branch.",
-      "tags": [
-        "IEEE",
-        "Computer Society",
-        "Event Management"
-      ]
-    },
-    {
-      "role": "Assistant General Secretary",
-      "organization": "Sylhet Association of KUET",
-      "period": "TODO: start and end dates",
-      "logo": "sylhet_association_logo.png",
-      "color": "#8fb35a",
-      "category": "Student Association",
-      "desc": "Serving as Assistant General Secretary of the Sylhet Association of KUET, a community for students from the Sylhet region. Built the association's website, which handles membership applications, events and notices.",
-      "tags": [
-        "Community",
-        "Student Association",
-        "Website"
-      ]
-    }
-  ],
-  "unpublished": {
-    "note": "From the deleted Experience.jsx, never shown on the site. These are course projects, so the job titles must not be used.",
-    "tag": "My Journey",
-    "title": "Experience & Projects",
-    "subtitle": "A timeline of my development journey — from web platforms to robotics.",
-    "items": [
-      {
-        "title": "Full-Stack Developer (Academic Project Lead)",
-        "company": "CampusHive Platform",
-        "period": "Jun 2026 – Jul 2026",
-        "desc": "Architected and developed a comprehensive academic management platform from scratch. Led the full-stack implementation including real-time quiz systems, role-based portals for Admin/Teacher/Student, and the LabTrack submission & grading system.",
-        "skills": [
-          "React",
-          "Node.js",
-          "Socket.io",
-          "MySQL",
-          "Express",
-          "JWT Auth",
-          "REST APIs"
-        ]
-      },
-      {
-        "title": "Backend Engineer",
-        "company": "JudgeMate - Competitive Judge Platform",
-        "period": "Jul 2026 – Sep 2026",
-        "desc": "Designed and built a production-ready competitive programming judge with async queue-based code evaluation supporting C++, Python, and Java. Implemented role-based access control, live scoreboards, badge systems, and external contest synchronization from Codeforces/AtCoder/CodeChef.",
-        "skills": [
-          "Laravel 12",
-          "PHP",
-          "Queue Workers",
-          "MySQL",
-          "Blade",
-          "API Integration",
-          "Redis"
-        ]
-      },
-      {
-        "title": "Robotics Software Developer",
-        "company": "Niryo Robot Project",
-        "period": "Jul 2026 – Sep 2026",
-        "desc": "Developed Python-based control software for the Niryo robotic arm. Implemented precise movement sequences, automated pick-and-place tasks, and camera-assisted object detection for robotic manipulation tasks.",
-        "skills": [
-          "Python",
-          "pyniryo SDK",
-          "ROS",
-          "OpenCV",
-          "Robotics",
-          "Computer Vision"
-        ]
-      },
-      {
-        "title": "Database Designer",
-        "company": "GarmentGuard DB System",
-        "period": "Jul 2026",
-        "desc": "Designed and implemented a relational database schema for garment industry management. Created stored procedures, views, and triggers for inventory tracking, production management, and quality control workflows.",
-        "skills": [
-          "MySQL",
-          "PHP/Laravel",
-          "SQL",
-          "Database Design",
-          "Normalization"
-        ]
-      },
-      {
-        "title": "Competitive Programmer",
-        "company": "Self-driven — Codeforces / AtCoder / CodeChef",
-        "period": "2025 – Present",
-        "desc": "Actively solving algorithmic problems across competitive programming platforms. Focused on mastering advanced data structures, dynamic programming, graph algorithms, and mathematical problem solving in C++.",
-        "skills": [
-          "C++17",
-          "STL",
-          "Algorithms",
-          "DP",
-          "Graph Theory",
-          "Binary Search",
-          "Segment Tree"
-        ]
-      }
-    ]
+[
+  {
+    "type": "Competition",
+    "title": "Shared task participant",
+    "org": "BLP-2027",
+    "start": "Dec 2026",
+    "end": "Present",
+    "summary": "Working on Task 1 and Task 2, on Bangla language processing.",
+    "link": "/research",
+    "logo": null
+  },
+  {
+    "type": "Leadership",
+    "title": "Team lead, EduCore LMS",
+    "org": "CSE 3220, KUET",
+    "start": "Nov 2026",
+    "end": "Dec 2026",
+    "summary": "Led a team of three, and reviewed and merged branches. Built with Spring Boot, PostgreSQL, Docker and CI/CD.",
+    "link": "/projects/educore-lms",
+    "logo": null
+  },
+  {
+    "type": "Club",
+    "title": "Assistant General Secretary",
+    "org": "KMiNDs, KUET Machine Intelligence and Data Science Community",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Help run workshops, AI study circles and machine learning competitions.",
+    "link": null,
+    "logo": "kminds_logo.webp"
+  },
+  {
+    "type": "Club",
+    "title": "Assistant Contest Manager",
+    "org": "SGIPC, Special Group Interested in Programming Contest",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Help with contest logistics, judge systems, test case checks and contestant support.",
+    "link": null,
+    "logo": "sgipc_logo.webp"
+  },
+  {
+    "type": "Club",
+    "title": "Batch Representative (2K22)",
+    "org": "HACK, Hardware Acceleration Club of KUET",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Help coordinate embedded hardware events and Arduino sessions.",
+    "link": null,
+    "logo": "hack_logo.webp"
+  },
+  {
+    "type": "Club",
+    "title": "Event Coordinator",
+    "org": "IEEE Computer Society, KUET Student Branch",
+    "start": "TODO: start date",
+    "end": "TODO: end date or Present",
+    "summary": "Coordinate the events of the student branch.",
+    "link": null,
+    "logo": "ieee_cs_logo.webp"
+  },
+  {
+    "type": "Club",
+    "title": "Assistant General Secretary",
+    "org": "Sylhet Association of KUET",
+    "start": "TODO: start date",
+    "end": "TODO: end date or Present",
+    "summary": "Community of students from the Sylhet region. I also built its website.",
+    "link": "/projects/sylhet-association",
+    "logo": "sylhet_association_logo.webp"
+  },
+  {
+    "type": "Competition",
+    "title": "Second runner-up (3rd place)",
+    "org": "First Byte Datathon",
+    "start": "TODO: date",
+    "end": null,
+    "summary": "TODO: the task and your approach",
+    "link": null,
+    "logo": null
+  },
+  {
+    "type": "Competition",
+    "title": "First runner-up",
+    "org": "Sentiment Analysis Competition by MoonLab",
+    "start": "TODO: date",
+    "end": null,
+    "summary": "TODO: the task and your approach",
+    "link": null,
+    "logo": null
+  },
+  {
+    "type": "Research",
+    "title": "TODO: research role, if you have an official one",
+    "org": "TODO: lab or supervisor",
+    "start": "TODO: start date",
+    "end": "TODO: end date or Present",
+    "summary": "TODO: what you do",
+    "link": null,
+    "logo": null
+  },
+  {
+    "type": "Teaching",
+    "title": "TODO: teaching or tutoring, or delete this entry",
+    "org": "TODO: where",
+    "start": "TODO: start date",
+    "end": "TODO: end date or Present",
+    "summary": "TODO: what you teach",
+    "link": null,
+    "logo": null
   }
-}
+]

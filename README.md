@@ -32,7 +32,7 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 | **Education** | Academic timeline at KUET |
 | **Skills** | Interactive 28-node Canvas constellation star map — hover any node to highlight its connections |
 | **Projects** | Project cards with tech stacks and GitHub links |
-| **Club Activities** | Extracurricular & community involvement |
+| **Experience** | Leadership, competitions and clubs in one list |
 | **Contact** | Email, phone and social links |
 | **Resume** | Full inline resume viewer with a dedicated page route |
 
@@ -79,10 +79,12 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 ```
 Portfolio/
 ├── public/
+│   ├── _headers             # Netlify: long caching for hashed files
 │   ├── _redirects           # Netlify: serve index.html for every route
 │   └── favicon.svg
 ├── scripts/
-│   └── fetch-github.mjs     # Fetches GitHub data at build time
+│   ├── fetch-github.mjs     # Fetches GitHub data at build time
+│   └── list-todos.mjs       # Lists missing facts (TODO) in the data files
 ├── src/
 │   ├── assets/              # Profile image, logos
 │   ├── components/
@@ -94,7 +96,7 @@ Portfolio/
 │   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)
 │   │   ├── Readme.jsx       # Renders a sanitized GitHub README
 │   │   ├── ProjectCard.jsx  # One project; ProjectGrid lays the cards out
-│   │   ├── ClubActivities.jsx
+│   │   ├── Timeline.jsx     # Experience list
 │   │   ├── Contact.jsx      # Contact and social links
 │   │   ├── Footer.jsx
 │   │   └── ScrollTop.jsx    # Scroll-to-top button

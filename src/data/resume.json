@@ -37,6 +37,11 @@
     }
   ],
   "summary": "Third-year Computer Science and Engineering undergraduate at KUET, interested in machine learning and large language models. Currently building an EMG and webcam-based stroke rehabilitation prototype under faculty supervision, and testing how quantization affects a small math language model. Looking for research assistant and internship roles.",
+  "researchInterests": [
+    "How quantization changes the accuracy of small language models",
+    "Whether LLM guardrails hold when the same request is written in another script",
+    "Bangla language processing, through shared tasks such as BLP-2027"
+  ],
   "education": [
     {
       "title": "Khulna University of Engineering & Technology (KUET)",

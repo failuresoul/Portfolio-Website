@@ -1,11 +1,12 @@
 import About from '../components/About'
-import ClubActivities from '../components/ClubActivities'
 import Contact from '../components/Contact'
 import Education from '../components/Education'
 import Hero from '../components/Hero'
 import ScrollTop from '../components/ScrollTop'
 import SelectedProjects from '../components/SelectedProjects'
+import SelectedResearch from '../components/SelectedResearch'
 import Skills from '../components/Skills'
+import Timeline from '../components/Timeline'
 import PageMeta from '../components/PageMeta'
 
 export default function Home() {
@@ -16,8 +17,9 @@ export default function Home() {
       <About />
       <Education />
       <Skills />
+      <SelectedResearch />
       <SelectedProjects />
-      <ClubActivities />
+      <Timeline />
       <Contact />
       <ScrollTop />
     </>

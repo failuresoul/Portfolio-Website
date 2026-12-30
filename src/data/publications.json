@@ -1,8 +1,79 @@
 [
   {
-    "title": "TODO: paper title",
-    "authors": "TODO: author list",
+    "id": "jute-disease-detection",
+    "title": "Lightweight jute disease detection for edge devices",
+    "authors": ["TODO: author list in order"],
+    "venue": "ECCE 2027, CUET",
+    "year": 2027,
+    "status": "TODO: Published, Accepted, Under review or In preparation",
+    "links": { "pdf": null, "code": null, "arxiv": null, "slides": null },
+    "summary": "TODO: one or two sentences with the model and main result",
+    "tags": ["Computer vision", "Edge devices"]
+  },
+  {
+    "id": "smart-waste-management",
+    "title": "AI-based smart waste management using deep learning and IoT",
+    "authors": ["TODO: author list in order"],
+    "venue": "TODO: venue",
+    "year": "TODO: year",
+    "status": "TODO: Published, Accepted, Under review or In preparation",
+    "links": { "pdf": null, "code": null, "arxiv": null, "slides": null },
+    "summary": "TODO: one or two sentences with the model and main result",
+    "tags": ["Deep learning", "IoT"]
+  },
+  {
+    "id": "scriptguard",
+    "title": "ScriptGuard: testing LLM guardrails across scripts",
+    "authors": ["TODO: author list in order"],
     "venue": "TODO: target venue",
-    "status": "In preparation"
+    "year": "TODO: year",
+    "status": "In preparation",
+    "links": { "pdf": null, "code": null, "arxiv": null, "slides": null },
+    "summary": "Tests whether the safety guardrails of language models still work when the same request is written in a different script.",
+    "tags": ["LLM safety"]
+  },
+  {
+    "id": "qwen-precision-study",
+    "title": "Precision study of Qwen2.5-Math-1.5B at FP32, FP16, INT8 and INT4 on GSM8K",
+    "authors": ["TODO: author list in order"],
+    "venue": "TODO: target venue",
+    "year": "TODO: year",
+    "status": "In preparation",
+    "links": { "pdf": null, "code": "https://github.com/failuresoul/LightReasoner", "arxiv": null, "slides": null },
+    "summary": "Runs the base and instruct models at four precisions on all 1,319 GSM8K test questions. The instruct model stays between 84.3% and 85.3% accuracy at every precision.",
+    "tags": ["Quantization", "Math reasoning"]
+  },
+  {
+    "id": "emg-webcam-rehabilitation",
+    "title": "Multimodal EMG and webcam-based hand posture recognition for real-time adaptive rehabilitation gaming",
+    "authors": ["Nurul Absar Shadik", "Nafis Ahammad", "Muhammad Aminul Haque Akhand", "Md. Abdul Awal"],
+    "venue": "TODO: target venue",
+    "year": "TODO: year",
+    "status": "In preparation",
+    "links": { "pdf": null, "code": "https://github.com/failuresoul/emg_cv_game_rehab_website", "arxiv": null, "slides": null },
+    "summary": "Combines webcam hand tracking with a forearm muscle sensor to control rehabilitation games that adapt to each patient. The prototype has not been tested with patients yet.",
+    "tags": ["Rehabilitation", "EMG", "Computer vision"]
+  },
+  {
+    "id": "blp-2027-task-1",
+    "title": "BanglaKnight at BLP-2027 Task 1",
+    "authors": ["TODO: author list in order"],
+    "venue": "BLP-2027",
+    "year": 2027,
+    "status": "Shared task",
+    "links": { "pdf": null, "code": null, "arxiv": null, "slides": null },
+    "summary": "TODO: what Task 1 asks for and how the system works",
+    "tags": ["Bangla NLP"]
+  },
+  {
+    "id": "blp-2027-task-2",
+    "title": "System description for BLP-2027 Task 2",
+    "authors": ["TODO: author list in order"],
+    "venue": "BLP-2027",
+    "year": 2027,
+    "status": "Shared task",
+    "links": { "pdf": null, "code": null, "arxiv": null, "slides": null },
+    "summary": "TODO: what Task 2 asks for and how the system works",
+    "tags": ["Bangla NLP"]
   }
 ]
