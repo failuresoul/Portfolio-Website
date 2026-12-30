@@ -1,5 +1,5 @@
 // GitHub data collected at build time by scripts/fetch-github.mjs.
-// "virtual:github-data" and "virtual:github-readmes" are provided by the githubData plugin in vite.config.js.
+// "virtual:github-data" and "virtual:github-readmes" are provided by the buildData plugin in vite.config.js.
 import data from 'virtual:github-data'
 
 // All public repos, most recently pushed first

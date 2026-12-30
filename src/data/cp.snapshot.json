@@ -1,0 +1,44 @@
+{
+  "profiles": [
+    {
+      "platform": "Codeforces",
+      "handle": "failure_soul",
+      "url": "https://codeforces.com/profile/failure_soul",
+      "rating": 1131,
+      "maxRating": 1185,
+      "rank": "newbie",
+      "solved": 179,
+      "fetchedAt": "2026-12-30T10:46:00.968Z"
+    },
+    {
+      "platform": "AtCoder",
+      "handle": "failure_soul",
+      "url": "https://atcoder.jp/users/failure_soul",
+      "rating": 135,
+      "maxRating": 135,
+      "rank": null,
+      "solved": 31,
+      "fetchedAt": "2026-12-30T10:46:00.929Z"
+    },
+    {
+      "platform": "CodeChef",
+      "handle": "failure_soul",
+      "url": "https://www.codechef.com/users/failure_soul",
+      "rating": 1453,
+      "maxRating": 1479,
+      "rank": null,
+      "solved": 20,
+      "fetchedAt": "2026-12-30T10:46:00.693Z"
+    },
+    {
+      "platform": "LeetCode",
+      "handle": "ajolbelai_absar",
+      "url": "https://leetcode.com/u/ajolbelai_absar/",
+      "rating": 1455,
+      "maxRating": 1455,
+      "rank": null,
+      "solved": 26,
+      "fetchedAt": "2026-12-30T10:46:01.040Z"
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 import resume from '../data/resume.json'
 import isFilled from '../data/isFilled'
+import { getCpProfiles } from '../lib/cp'
 import PageMeta from '../components/PageMeta'
+
+const cpProfiles = getCpProfiles().filter((profile) => ['Codeforces', 'CodeChef'].includes(profile.platform))
 
 function printResume() {
   // Force desktop-width viewport so mobile/tablet prints like a laptop
@@ -111,6 +114,11 @@ export default function Resume() {
           <ul className="cv-bullets">
             {resume.achievements.map((item) => (
               <li key={item.title}><strong>{item.title}:</strong> {item.detail}</li>
+            ))}
+            {cpProfiles.map((profile) => (
+              <li key={profile.platform}>
+                <strong>{profile.platform}:</strong> max rating {profile.maxRating}, {profile.solved} problems solved
+              </li>
             ))}
           </ul>
         </Section>

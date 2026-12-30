@@ -27,6 +27,15 @@
     <title>Nurul Absar Shadik | Portfolio</title>
   </head>
   <body>
+    <!-- Netlify reads forms from this file at deploy time. The visible form is src/components/ContactForm.jsx;
+         keep the names the same in both. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -33,7 +33,7 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 | **Skills** | Skills grouped as text, each linked to the projects that use it, and a bar of my top languages |
 | **Projects** | Project cards with tech stacks and GitHub links |
 | **Experience** | Leadership, competitions and clubs in one list |
-| **Contact** | Email, phone and social links |
+| **Contact** | Netlify form with validation, plus email and profile links |
 | **Resume** | Full inline resume viewer with a dedicated page route |
 
 ---
@@ -83,6 +83,7 @@ Portfolio/
 │   └── favicon.svg
 ├── scripts/
 │   ├── fetch-github.mjs     # Fetches GitHub data at build time
+│   ├── fetch-cp.mjs         # Fetches competitive programming numbers
 │   └── list-todos.mjs       # Lists missing facts (TODO) in the data files
 ├── src/
 │   ├── assets/              # Profile image, logos
@@ -96,7 +97,7 @@ Portfolio/
 │   │   ├── Readme.jsx       # Renders a sanitized GitHub README
 │   │   ├── ProjectCard.jsx  # One project; ProjectGrid lays the cards out
 │   │   ├── Timeline.jsx     # Experience list
-│   │   ├── Contact.jsx      # Contact and social links
+│   │   ├── Contact.jsx      # Contact details; ContactForm.jsx sends through Netlify Forms
 │   │   ├── Footer.jsx
 │   │   └── ScrollTop.jsx    # Scroll-to-top button
 │   ├── data/                # All site content as JSON
@@ -148,9 +149,10 @@ Output is placed in the `dist/` folder, ready to deploy on Vercel, Netlify, or a
 ```bash
 npm run data                  # fetch repo data into src/data/github.generated.json
 npm run data -- --snapshot    # also update the committed fallback
+npm run data:cp               # the same for competitive programming numbers
 ```
 
-This also runs before every build. If GitHub cannot be reached, the build uses `src/data/github.snapshot.json`.
+This also runs before every build. If a service cannot be reached, the build uses `src/data/*.snapshot.json`.
 Copy `.env.example` to `.env` and add a `GITHUB_TOKEN` to avoid the low rate limit.
 
 ### Preview Production Build

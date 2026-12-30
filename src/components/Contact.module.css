@@ -1,0 +1,27 @@
+.columns {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.details dt {
+  color: var(--color-text-muted);
+  font-family: var(--font-code);
+  font-size: var(--size-12);
+}
+
+.details dd {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-16);
+  }
+}

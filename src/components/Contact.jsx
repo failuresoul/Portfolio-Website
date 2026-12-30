@@ -1,101 +1,27 @@
-import {
-  FaEnvelope,
-  FaWhatsapp,
-  FaGithub,
-  FaLinkedinIn,
-  FaFacebookF,
-  FaInstagram,
-  FaLocationDot
-} from 'react-icons/fa6'
 import resume from '../data/resume.json'
+import page from '../styles/page.module.css'
+import styles from './Contact.module.css'
+import ContactForm from './ContactForm'
 
-const { title, subtitle, items, socialTitle, social } = resume.home.contact
-
-const icons = {
-  facebook: FaFacebookF,
-  instagram: FaInstagram,
-  linkedin: FaLinkedinIn,
-  github: FaGithub,
-  whatsapp: FaWhatsapp,
-  email: FaEnvelope,
-  location: FaLocationDot
-}
-
-const itemColors = {
-  email: '#ea4335',
-  whatsapp: '#25d366',
-  linkedin: '#0a66c2',
-  github: '#8b949e',
-  location: '#06b6d4'
-}
-
-const socialColors = {
-  facebook: '#1877f2',
-  instagram: '#e4405f',
-  linkedin: '#0a66c2',
-  github: '#ffffff',
-  whatsapp: '#25d366',
-  email: '#ea4335'
-}
+const { title, intro, details } = resume.home.contact
 
 export default function Contact() {
   return (
-    <section className="section contact-section" id="contact">
-      <div className="container">
-        <div className="contact-header-top reveal-on-scroll">
-          <h2 className="contact-section-big-title">{title}</h2>
-          <p className="contact-section-sub">{subtitle}</p>
-        </div>
+    <section id="contact" className={page.page}>
+      <h2 className={page.heading}>{title}</h2>
+      <p>{intro}</p>
 
-        <div className="contact-grid">
-          <div className="contact-info-col">
-            <div className="contact-info">
-              {items.map(item => {
-                const Icon = icons[item.id]
-                return (
-                  <div key={item.label} className="contact-item">
-                    <div className="contact-icon" style={{ borderColor: `${itemColors[item.id]}40`, color: itemColors[item.id] }}>
-                      <Icon />
-                    </div>
-                    <div className="contact-item-text">
-                      <h4>{item.label}</h4>
-                      {item.href ? (
-                        <a href={item.href} target="_blank" rel="noopener noreferrer">
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p>{item.value}</p>
-                      )}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
+      <div className={styles.columns}>
+        <ContactForm email={resume.email} />
 
-            <div className="contact-social-block">
-              <p className="contact-social-heading">{socialTitle}</p>
-              <div className="social-links">
-                {social.map(s => {
-                  const Icon = icons[s.id]
-                  return (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="social-link"
-                      aria-label={s.label}
-                      title={s.label}
-                      style={{ '--hover-color': socialColors[s.id] }}
-                    >
-                      <Icon />
-                    </a>
-                  )
-                })}
-              </div>
+        <dl className={styles.details}>
+          {details.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.href ? <a href={item.href} className={page.link}>{item.value}</a> : item.value}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

@@ -15,7 +15,7 @@ function findTodos(value, path = []) {
 }
 
 try {
-  const files = (await readdir(DATA)).filter((name) => name.endsWith('.json') && !name.startsWith('github.'))
+  const files = (await readdir(DATA)).filter((name) => name.endsWith('.json') && !/\.(generated|snapshot)\.json$/.test(name))
   let total = 0
   for (const file of files) {
     const entries = new Map()

@@ -240,10 +240,6 @@
     {
       "title": "First runner-up",
       "detail": "Sentiment Analysis Competition by MoonLab"
-    },
-    {
-      "title": "Competitive programming",
-      "detail": "Codeforces max rating 1185, CodeChef 2-star, 400+ problems solved across online judges"
     }
   ],
   "leadership": [
@@ -432,71 +428,43 @@
       }
     ],
     "contact": {
-      "title": "Get In Touch",
-      "subtitle": "Open to internships, AI/ML research, software collaborations, and competitive programming initiatives. Email is the easiest way to reach me.",
-      "items": [
+      "title": "Contact",
+      "intro": "Write to me about research assistant positions, internships or any of my projects. You can use this form or email me directly.",
+      "details": [
         {
-          "id": "email",
           "label": "Email",
           "value": "nurulabsarshadik65@gmail.com",
           "href": "mailto:nurulabsarshadik65@gmail.com"
         },
         {
-          "id": "whatsapp",
           "label": "WhatsApp",
           "value": "+880 1746-109666",
           "href": "https://wa.me/8801746109666"
         },
         {
-          "id": "linkedin",
           "label": "LinkedIn",
           "value": "Nurul Absar Shadik",
           "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
         },
         {
-          "id": "github",
           "label": "GitHub",
           "value": "failuresoul",
           "href": "https://github.com/failuresoul"
         },
         {
-          "id": "location",
+          "label": "Facebook",
+          "value": "nurulabsar.shadik",
+          "href": "https://www.facebook.com/nurulabsar.shadik/"
+        },
+        {
+          "label": "Instagram",
+          "value": "shadik_65",
+          "href": "https://www.instagram.com/shadik_65/"
+        },
+        {
           "label": "Location",
           "value": "KUET, Khulna, Bangladesh",
           "href": null
-        }
-      ],
-      "socialTitle": "Connect on Social Networks:",
-      "social": [
-        {
-          "id": "facebook",
-          "href": "https://www.facebook.com/nurulabsar.shadik/",
-          "label": "Facebook"
-        },
-        {
-          "id": "instagram",
-          "href": "https://www.instagram.com/shadik_65/",
-          "label": "Instagram"
-        },
-        {
-          "id": "linkedin",
-          "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/",
-          "label": "LinkedIn"
-        },
-        {
-          "id": "github",
-          "href": "https://github.com/failuresoul",
-          "label": "GitHub"
-        },
-        {
-          "id": "whatsapp",
-          "href": "https://wa.me/8801746109666",
-          "label": "WhatsApp"
-        },
-        {
-          "id": "email",
-          "href": "mailto:nurulabsarshadik65@gmail.com",
-          "label": "Email"
         }
       ]
     }

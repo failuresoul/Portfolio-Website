@@ -1,0 +1,67 @@
+.form {
+  --color-error: #b42318;
+
+  display: grid;
+  gap: var(--space-4);
+}
+
+:global([data-theme='dark']) .form {
+  --color-error: #ff9c91;
+}
+
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-size: var(--size-14);
+  font-weight: 500;
+}
+
+.field :is(input, textarea) {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--corner);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-16);
+  line-height: var(--leading-body);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field :is(input, textarea):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.fieldError {
+  color: var(--color-error);
+  font-size: var(--size-14);
+}
+
+.fieldError a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.sent {
+  font-weight: 500;
+}

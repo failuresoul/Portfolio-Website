@@ -26,29 +26,42 @@ function styleguide() {
 
 const dataFile = (name) => fileURLToPath(new URL(`./src/data/${name}`, import.meta.url))
 
-// Provides the output of scripts/fetch-github.mjs to src/lib/github.js as two modules, so the long
-// READMEs are only downloaded when a page needs them. A fresh clone has only the snapshot.
-function githubData() {
-  // No "#" in these names: in development they become URLs, and browsers drop everything after it
-  const ids = ['virtual:github-data', 'virtual:github-readmes']
+// Fresh data from the prebuild scripts if it exists, otherwise the committed snapshot
+function readData(name, empty) {
+  const file = [dataFile(`${name}.generated.json`), dataFile(`${name}.snapshot.json`)].find(existsSync)
+  return file ? JSON.parse(readFileSync(file, 'utf8')) : empty
+}
+
+// Provides the output of scripts/fetch-*.mjs to src/lib as modules. The READMEs are a separate module,
+// because they are long and only needed on project pages.
+// No "#" in these names: in development they become URLs, and browsers drop everything after it.
+const dataModules = {
+  'virtual:github-data': () => ({
+    repos: readData('github', { repos: [] }).repos.map(({ readme, ...repo }) => ({ ...repo, hasReadme: Boolean(readme) })),
+  }),
+  'virtual:github-readmes': () =>
+    Object.fromEntries(
+      readData('github', { repos: [] })
+        .repos.filter((repo) => repo.readme)
+        .map((repo) => [repo.name.toLowerCase(), repo.readme])
+    ),
+  'virtual:cp-data': () => readData('cp', { profiles: [] }),
+}
+
+function buildData() {
   return {
-    name: 'github-data',
-    resolveId: (id) => (ids.includes(id) ? `\0${id}` : undefined),
+    name: 'build-data',
+    resolveId: (id) => (id in dataModules ? `\0${id}` : undefined),
     load(id) {
-      if (!ids.includes(id.slice(1))) return
-      const file = [dataFile('github.generated.json'), dataFile('github.snapshot.json')].find(existsSync)
-      const { repos } = file ? JSON.parse(readFileSync(file, 'utf8')) : { repos: [] }
-      const data = id.endsWith('readmes')
-        ? Object.fromEntries(repos.filter((repo) => repo.readme).map((repo) => [repo.name.toLowerCase(), repo.readme]))
-        : { repos: repos.map(({ readme, ...repo }) => ({ ...repo, hasReadme: Boolean(readme) })) }
-      return `export default ${JSON.stringify(data)}`
+      const read = dataModules[id.slice(1)]
+      if (read) return `export default ${JSON.stringify(read())}`
     },
   }
 }
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), styleguide(), githubData()],
+  plugins: [react(), styleguide(), buildData()],
   define: {
     // Shown in the footer as "Last updated"
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),

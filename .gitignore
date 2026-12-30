@@ -28,5 +28,5 @@ dist-ssr
 .env.*
 !.env.example
 
-# Build output of scripts/fetch-github.mjs
-src/data/github.generated.json
+# Build output of scripts/fetch-*.mjs
+src/data/*.generated.json

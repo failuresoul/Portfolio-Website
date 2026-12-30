@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "data": "node scripts/fetch-github.mjs",
-    "prebuild": "node scripts/fetch-github.mjs && node scripts/list-todos.mjs",
+    "data:cp": "node scripts/fetch-cp.mjs",
+    "prebuild": "node scripts/fetch-github.mjs && node scripts/fetch-cp.mjs && node scripts/list-todos.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
