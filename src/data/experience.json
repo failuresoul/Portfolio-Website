@@ -54,8 +54,12 @@
       "logo": "ieee_cs_logo.png",
       "color": "#faa41a",
       "category": "Event Management",
-      "desc": "TODO: what you did in this role",
-      "tags": []
+      "desc": "Serving as Event Coordinator at the IEEE Computer Society, KUET Student Branch. Coordinating the events of the student branch.",
+      "tags": [
+        "IEEE",
+        "Computer Society",
+        "Event Management"
+      ]
     },
     {
       "role": "Assistant General Secretary",
@@ -64,8 +68,12 @@
       "logo": "sylhet_association_logo.png",
       "color": "#8fb35a",
       "category": "Student Association",
-      "desc": "TODO: what you did in this role",
-      "tags": []
+      "desc": "Serving as Assistant General Secretary of the Sylhet Association of KUET, a community for students from the Sylhet region. Built the association's website, which handles membership applications, events and notices.",
+      "tags": [
+        "Community",
+        "Student Association",
+        "Website"
+      ]
     }
   ],
   "unpublished": {

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useTheme from './useTheme'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -13,22 +14,11 @@ import ScrollTop from './components/ScrollTop'
 
 function App() {
   const [page, setPage] = useState('home')
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio-theme') || 'dark'
-  })
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [page])
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('portfolio-theme', theme)
-  }, [theme])
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'))
-  }
 
   // Scroll reveal animation observer
   useEffect(() => {
