@@ -6,6 +6,18 @@ import {
   FaWhatsapp,
   FaEnvelope
 } from 'react-icons/fa6'
+import resume from '../data/resume.json'
+
+const { tagline, social, copyright, credit } = resume.home.footer
+
+const icons = {
+  github: FaGithub,
+  linkedin: FaLinkedinIn,
+  facebook: FaFacebookF,
+  instagram: FaInstagram,
+  whatsapp: FaWhatsapp,
+  email: FaEnvelope
+}
 
 export default function Footer({ onViewResume }) {
   return (
@@ -22,70 +34,27 @@ export default function Footer({ onViewResume }) {
                 Shadik<span className="brand-dot">.</span>
               </span>
             </a>
-            <p className="footer-tagline">
-              CSE Undergrad @ KUET · Competitive Programmer · AI/ML Enthusiast
-            </p>
+            <p className="footer-tagline">{tagline}</p>
           </div>
 
           <div className="footer-social-strip">
-            <a
-              href="https://github.com/failuresoul"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-btn"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <FaGithub />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-btn"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <FaLinkedinIn />
-            </a>
-            <a
-              href="https://www.facebook.com/nurulabsar.shadik/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-btn"
-              aria-label="Facebook"
-              title="Facebook"
-            >
-              <FaFacebookF />
-            </a>
-            <a
-              href="https://www.instagram.com/shadik_65/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-btn"
-              aria-label="Instagram"
-              title="Instagram"
-            >
-              <FaInstagram />
-            </a>
-            <a
-              href="https://wa.me/8801746109666"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-btn"
-              aria-label="WhatsApp"
-              title="WhatsApp"
-            >
-              <FaWhatsapp />
-            </a>
-            <a
-              href="mailto:nurulabsarshadik65@gmail.com"
-              className="footer-social-btn"
-              aria-label="Email"
-              title="Email"
-            >
-              <FaEnvelope />
-            </a>
+            {social.map((link) => {
+              const Icon = icons[link.id]
+              const newTab = link.id !== 'email'
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target={newTab ? '_blank' : undefined}
+                  rel={newTab ? 'noopener noreferrer' : undefined}
+                  className="footer-social-btn"
+                  aria-label={link.label}
+                  title={link.label}
+                >
+                  <Icon />
+                </a>
+              )
+            })}
           </div>
 
           <div className="footer-links">
@@ -106,11 +75,9 @@ export default function Footer({ onViewResume }) {
 
         <div className="footer-bottom-line">
           <p className="footer-copyright">
-            © {new Date().getFullYear()} Nurul Absar Shadik. All rights reserved.
+            © {new Date().getFullYear()} {copyright}
           </p>
-          <p className="footer-credit">
-            Built with React, Vite &amp; Vanilla CSS
-          </p>
+          <p className="footer-credit">{credit}</p>
         </div>
       </div>
     </footer>

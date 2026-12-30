@@ -1,45 +1,7 @@
-import kmindsLogo from '../assets/kminds_logo.png'
-import hackLogo from '../assets/hack_logo.png'
-import sgipcLogo from '../assets/sgipc_logo.png'
+import { title, subtitle, roles } from '../data/experience.json'
+import isFilled from '../data/isFilled'
 
-const clubActivities = [
-  {
-    role: 'Assistant General Secretary',
-    organization: 'KMiNDs | KUET Machine Intelligence and Data Science Community',
-    period: '2026 – Present',
-    logo: kmindsLogo,
-    color: '#00d2ff',
-    category: 'Organizing Committee',
-    desc: 'Serving on the Organizing Committee as Assistant General Secretary of KMiNDs (KUET Machine Intelligence and Data Science Community). Driving workshops, AI study circles, competitive machine learning sessions, and data science community initiatives.',
-    tags: ['AI/ML', 'Data Science', 'Community Leadership', 'Workshops']
-  },
-  {
-    role: 'Batch Representative (2K22)',
-    organization: 'HACK — Hardware Acceleration Club of KUET',
-    period: '2026 – Present',
-    logo: hackLogo,
-    color: '#00b4d8',
-    category: 'Organizing Committee',
-    desc: 'Serving on the Organizing Committee as Batch Representative for 2K22 at HACK (Hardware Acceleration Club of KUET). Coordinating embedded hardware events, robotics acceleration, Arduino/microcontroller sessions, and technical collaboration.',
-    tags: ['Hardware Acceleration', 'Robotics', 'Embedded Systems', 'Batch 2K22']
-  },
-  {
-    role: 'Assistant Contest Manager',
-    organization: 'SGIPC — Special Group Interested in Programming Contest',
-    period: '2026 – Present',
-    logo: sgipcLogo,
-    color: '#a855f7',
-    category: 'Organizing Committee',
-    desc: 'Serving on the Organizing Committee as Assistant Contest Manager at SGIPC (Special Group Interested in Programming Contest). Coordinating judge systems, contest logistics, test case verification, live scoreboards, and contestant support.',
-    tags: ['Competitive Programming', 'Contest Management', 'Problem Setting', 'Judge Systems']
-  }
-]
-
-const categoryColors = {
-  'Leadership / AI': { bg: 'rgba(0, 210, 255, 0.12)', border: 'rgba(0, 210, 255, 0.35)', text: '#00d2ff' },
-  'Organizing Committee': { bg: 'rgba(0, 180, 216, 0.12)', border: 'rgba(0, 180, 216, 0.35)', text: '#00b4d8' },
-  'Contest Management': { bg: 'rgba(168, 85, 247, 0.12)', border: 'rgba(168, 85, 247, 0.35)', text: '#c084fc' }
-}
+const logos = import.meta.glob('../assets/*_logo.png', { eager: true, import: 'default' })
 
 export default function ClubActivities() {
   return (
@@ -47,15 +9,12 @@ export default function ClubActivities() {
       <div className="container">
         {/* Header aligned with About, Education, Skills, and Projects */}
         <div className="club-header-top reveal-on-scroll">
-          <h2 className="club-section-big-title">Club &amp; Activities</h2>
-          <p className="club-section-sub">
-            Leadership roles, hardware innovation, AI communities, and competitive programming contest management
-          </p>
+          <h2 className="club-section-big-title">{title}</h2>
+          <p className="club-section-sub">{subtitle}</p>
         </div>
 
         <div className="club-grid">
-          {clubActivities.map((activity, i) => {
-            const catColor = categoryColors[activity.category]
+          {roles.map((activity, i) => {
             return (
               <div key={i} className={`club-card reveal-on-scroll delay-${i + 1}`} style={{ '--club-color': activity.color }}>
                 {/* Top accent line */}
@@ -65,7 +24,7 @@ export default function ClubActivities() {
                 <div className="club-logo-banner">
                   <div className="club-logo-img-wrap">
                     <img
-                      src={activity.logo}
+                      src={logos[`../assets/${activity.logo}`]}
                       alt={activity.organization}
                       className="club-logo-img"
                     />
@@ -76,14 +35,14 @@ export default function ClubActivities() {
                   <div className="club-category-badge">
                     {activity.category}
                   </div>
-                  <span className="club-period">📅 {activity.period}</span>
+                  {isFilled(activity.period) && <span className="club-period">📅 {activity.period}</span>}
                 </div>
 
                 <h3 className="club-role">{activity.role}</h3>
                 <p className="club-org">
                   🏛️ {activity.organization}
                 </p>
-                <p className="club-desc">{activity.desc}</p>
+                {isFilled(activity.desc) && <p className="club-desc">{activity.desc}</p>}
 
                 <div className="club-tags">
                   {activity.tags.map((tag, j) => (

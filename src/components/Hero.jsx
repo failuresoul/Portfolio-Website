@@ -1,14 +1,13 @@
-import { useState, useEffect } from 'react'
+import { Fragment, useState, useEffect } from 'react'
 import profileImg from '../assets/profile.jpg'
+import resume from '../data/resume.json'
+import RichText from './RichText'
 
-const roles = [
-  'AI/ML Researcher',
-  'NLP, LLM & VLM Explorer',
-  'Niryo Robot Explorer',
-  'Full-Stack Developer',
-  'Generative AI Builder',
-  'Competitive Programmer'
-]
+const { hero } = resume.home
+const { roles } = hero
+
+// Entrance delay of each word in the name
+const nameDelays = [['0.15s', '0.28s'], ['0.42s']]
 
 export default function Hero({ onViewResume }) {
   // Dynamic typing effect for roles
@@ -56,25 +55,28 @@ export default function Hero({ onViewResume }) {
           <div className="hero-content-left">
             <div className="hero-badge">
               <span className="dot" />
-              Available for Research & Opportunities
+              {hero.status}
             </div>
 
             <h1 className="hero-title">
-              <span className="hero-greeting">Hi, I'm</span><br />
+              <span className="hero-greeting">{hero.greeting}</span><br />
               <span className="hero-name-animated">
-                <span className="name-line-1">
-                  <span className="name-word" style={{ animationDelay: '0.15s' }}>Nurul</span>{' '}
-                  <span className="name-word" style={{ animationDelay: '0.28s' }}>Absar</span>
-                </span>
-                <span className="name-line-2">
-                  <span className="name-word" style={{ animationDelay: '0.42s' }}>Shadik</span>
-                </span>
+                {hero.nameLines.map((words, line) => (
+                  <span key={line} className={`name-line-${line + 1}`}>
+                    {words.map((word, i) => (
+                      <Fragment key={word}>
+                        {i > 0 && ' '}
+                        <span className="name-word" style={{ animationDelay: nameDelays[line][i] }}>{word}</span>
+                      </Fragment>
+                    ))}
+                  </span>
+                ))}
               </span>
             </h1>
 
             {/* Dynamic Typewriter Role */}
             <div className="hero-dynamic-role-box">
-              <span className="role-prefix">I am an </span>
+              <span className="role-prefix">{hero.rolePrefix}</span>
               <span className="role-typed-wrap">
                 <span className="role-typed-text">{currentText}</span>
                 <span className="typing-cursor">|</span>
@@ -82,44 +84,34 @@ export default function Hero({ onViewResume }) {
             </div>
 
             <div className="hero-headline">
-              <strong>CSE Student at KUET · AI/ML Researcher · Full-Stack Developer</strong>
+              <strong>{hero.headline}</strong>
             </div>
 
             <p className="hero-subtitle">
-              Exploring <strong>Artificial Intelligence, Machine Learning, NLP, LLMs, VLMs, Generative AI, and Niryo Robotics</strong> while building intelligent, scalable, and impactful systems.
+              <RichText parts={hero.subtitle} />
             </p>
 
             {/* AI Research Focus Chips */}
             <div className="hero-focus-chips">
-              <span className="focus-chip">🤖 AI / ML</span>
-              <span className="focus-chip">💬 NLP & LLMs</span>
-              <span className="focus-chip">👁️ VLMs</span>
-              <span className="focus-chip">🦾 Niryo Robot</span>
-              <span className="focus-chip">🌐 Full-Stack Dev</span>
+              {hero.focus.map((item) => <span key={item} className="focus-chip">{item}</span>)}
             </div>
 
             <div className="hero-actions">
               <a href="#projects" className="btn-primary">
-                View My Work →
+                {hero.projectsButton}
               </a>
               <button className="btn-secondary" onClick={onViewResume}>
-                📄 My Resume
+                {hero.resumeButton}
               </button>
             </div>
 
             <div className="hero-stats">
-              <div className="hero-stat">
-                <div className="hero-stat-num">400+</div>
-                <div className="hero-stat-label">Problems Solved</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-num">20+</div>
-                <div className="hero-stat-label">Projects</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-num">12+</div>
-                <div className="hero-stat-label">Languages</div>
-              </div>
+              {hero.stats.map((stat) => (
+                <div key={stat.label} className="hero-stat">
+                  <div className="hero-stat-num">{stat.value}</div>
+                  <div className="hero-stat-label">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -131,34 +123,20 @@ export default function Hero({ onViewResume }) {
               <div className="hero-image-ring-2" />
               <img
                 src={profileImg}
-                alt="Nurul Absar Shadik - AI/ML Researcher & Full Stack Developer"
+                alt={hero.imageAlt}
                 className="hero-img"
               />
 
               {/* Floating badges on both sides */}
-              <div className="hero-floating-badge hero-floating-badge-1">
-                <span className="floating-icon">🧠</span>
-                <div>
-                  <div className="badge-title">AI/ML Researcher</div>
-                  <div className="badge-subtitle">NLP · LLM · VLM</div>
+              {hero.badges.map((badge, i) => (
+                <div key={badge.title} className={`hero-floating-badge hero-floating-badge-${i + 1}`}>
+                  <span className="floating-icon">{badge.icon}</span>
+                  <div>
+                    <div className="badge-title">{badge.title}</div>
+                    <div className="badge-subtitle">{badge.subtitle}</div>
+                  </div>
                 </div>
-              </div>
-
-              <div className="hero-floating-badge hero-floating-badge-2">
-                <span className="floating-icon">💻</span>
-                <div>
-                  <div className="badge-title">Full-Stack Developer</div>
-                  <div className="badge-subtitle">React · Node · Laravel</div>
-                </div>
-              </div>
-
-              <div className="hero-floating-badge hero-floating-badge-3">
-                <span className="floating-icon">🦾</span>
-                <div>
-                  <div className="badge-title">Niryo Robot & ROS</div>
-                  <div className="badge-subtitle">6-Axis Arm · Vision</div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

@@ -8,7 +8,6 @@ import {
   SiPandas,
   SiCplusplus,
   SiC,
-  SiOpenjdk,
   SiReact,
   SiNextdotjs,
   SiHtml5,
@@ -29,47 +28,52 @@ import {
   SiAndroid
 } from 'react-icons/si'
 import { FaCss3Alt, FaJava } from 'react-icons/fa6'
+import resume from '../data/resume.json'
 
-// Expanded, interconnected constellation nodes covering Shadik's complete skill stack
-const techNodes = [
+const { title, subtitle, items } = resume.home.skills
+
+// Icon, position and color of each skill; names come from resume.json
+const nodeLayout = {
   // AI, ML, Computer Vision
-  { id: 'python', label: 'Python', Icon: SiPython, x: 7.6, y: 25.0, color: '#3776ab', category: 'Language / AI' },
-  { id: 'pandas', label: 'Pandas', Icon: SiPandas, x: 5.5, y: 41.0, color: 'rgba(0, 94, 255, 1)', category: 'Data Science' },
-  { id: 'pytorch', label: 'PyTorch', Icon: SiPytorch, x: 27.5, y: 72.0, color: '#ee4c2c', category: 'Deep Learning / NLP' },
-  { id: 'tensorflow', label: 'TensorFlow', Icon: SiTensorflow, x: 20.0, y: 78.0, color: '#ff6f00', category: 'Deep Learning' },
-  { id: 'opencv', label: 'OpenCV', Icon: SiOpencv, x: 18.0, y: 22.0, color: '#5c3cfb', category: 'Computer Vision / Robotics' },
-  { id: 'sklearn', label: 'Scikit-Learn', Icon: SiScikitlearn, x: 15.0, y: 68.0, color: '#f7931e', category: 'Machine Learning' },
+  python: { Icon: SiPython, x: 7.6, y: 25.0, color: '#3776ab' },
+  pandas: { Icon: SiPandas, x: 5.5, y: 41.0, color: 'rgba(0, 94, 255, 1)' },
+  pytorch: { Icon: SiPytorch, x: 27.5, y: 72.0, color: '#ee4c2c' },
+  tensorflow: { Icon: SiTensorflow, x: 20.0, y: 78.0, color: '#ff6f00' },
+  opencv: { Icon: SiOpencv, x: 18.0, y: 22.0, color: '#5c3cfb' },
+  sklearn: { Icon: SiScikitlearn, x: 15.0, y: 68.0, color: '#f7931e' },
 
   // Core Languages & Systems
-  { id: 'java', label: 'Java', Icon: FaJava, x: 13.2, y: 40.0, color: '#ea2d2e', category: 'Language' },
-  { id: 'cpp', label: 'C++', Icon: SiCplusplus, x: 9.4, y: 55.0, color: '#00599c', category: 'Algorithms / CP' },
-  { id: 'c', label: 'C', Icon: SiC, x: 26.5, y: 49.5, color: '#1c2530ff', category: 'Systems / Embedded' },
-  { id: 'php', label: 'PHP', Icon: SiPhp, x: 69.0, y: 77.0, color: '#777bb4', category: 'Backend' },
+  java: { Icon: FaJava, x: 13.2, y: 40.0, color: '#ea2d2e' },
+  cpp: { Icon: SiCplusplus, x: 9.4, y: 55.0, color: '#00599c' },
+  c: { Icon: SiC, x: 26.5, y: 49.5, color: '#1c2530ff' },
+  php: { Icon: SiPhp, x: 69.0, y: 77.0, color: '#777bb4' },
 
   // Frontend & Mobile
-  { id: 'react', label: 'React', Icon: SiReact, x: 32.1, y: 16.5, color: '#61dafb', category: 'Frontend' },
-  { id: 'next', label: 'Next.js', Icon: SiNextdotjs, x: 41.5, y: 14.0, color: '#1df500ff', category: 'Full-Stack' },
-  { id: 'html5', label: 'HTML5', Icon: SiHtml5, x: 50.8, y: 16.5, color: '#e34f26', category: 'Frontend' },
-  { id: 'css3', label: 'CSS3', Icon: FaCss3Alt, x: 42.5, y: 29.5, color: '#264de4', category: 'Frontend' },
-  { id: 'tailwind', label: 'Tailwind CSS', Icon: SiTailwindcss, x: 50.5, y: 35.0, color: '#06b6d4', category: 'Styling' },
-  { id: 'ts', label: 'TypeScript', Icon: SiTypescript, x: 58.2, y: 23.5, color: '#3178c6', category: 'Language / Frontend' },
-  { id: 'js', label: 'JavaScript', Icon: SiJavascript, x: 77.8, y: 13.0, color: '#f7df1e', category: 'Language / Full-Stack' },
-  { id: 'flutter', label: 'Flutter', Icon: SiFlutter, x: 40.5, y: 58.5, color: '#02569b', category: 'Mobile App' },
-  { id: 'android', label: 'Android', Icon: SiAndroid, x: 67.0, y: 63.5, color: '#3ddc84', category: 'Mobile Dev' },
+  react: { Icon: SiReact, x: 32.1, y: 16.5, color: '#61dafb' },
+  next: { Icon: SiNextdotjs, x: 41.5, y: 14.0, color: '#1df500ff' },
+  html5: { Icon: SiHtml5, x: 50.8, y: 16.5, color: '#e34f26' },
+  css3: { Icon: FaCss3Alt, x: 42.5, y: 29.5, color: '#264de4' },
+  tailwind: { Icon: SiTailwindcss, x: 50.5, y: 35.0, color: '#06b6d4' },
+  ts: { Icon: SiTypescript, x: 58.2, y: 23.5, color: '#3178c6' },
+  js: { Icon: SiJavascript, x: 77.8, y: 13.0, color: '#f7df1e' },
+  flutter: { Icon: SiFlutter, x: 40.5, y: 58.5, color: '#02569b' },
+  android: { Icon: SiAndroid, x: 67.0, y: 63.5, color: '#3ddc84' },
 
   // Backend, Cloud & Databases
-  { id: 'node', label: 'Node.js', Icon: SiNodedotjs, x: 75.5, y: 44.5, color: '#339933', category: 'Backend Runtime' },
-  { id: 'express', label: 'Express.js', Icon: SiExpress, x: 84.5, y: 48.0, color: '#3e9e98ff', category: 'Backend API' },
-  { id: 'firebase', label: 'Firebase', Icon: SiFirebase, x: 67.6, y: 28.0, color: '#ffca28', category: 'Cloud / BaaS' },
-  { id: 'postgres', label: 'PostgreSQL', Icon: SiPostgresql, x: 92.5, y: 21.0, color: '#008cffff', category: 'SQL Database' },
-  { id: 'mysql', label: 'MySQL', Icon: SiMysql, x: 86.5, y: 31.0, color: '#0284c7', category: 'Relational DB' },
-  { id: 'mongodb', label: 'MongoDB', Icon: SiMongodb, x: 81.0, y: 63.0, color: '#16a34a', category: 'NoSQL Database' },
+  node: { Icon: SiNodedotjs, x: 75.5, y: 44.5, color: '#339933' },
+  express: { Icon: SiExpress, x: 84.5, y: 48.0, color: '#3e9e98ff' },
+  firebase: { Icon: SiFirebase, x: 67.6, y: 28.0, color: '#ffca28' },
+  postgres: { Icon: SiPostgresql, x: 92.5, y: 21.0, color: '#008cffff' },
+  mysql: { Icon: SiMysql, x: 86.5, y: 31.0, color: '#0284c7' },
+  mongodb: { Icon: SiMongodb, x: 81.0, y: 63.0, color: '#16a34a' },
 
   // DevOps & Tooling
-  { id: 'docker', label: 'Docker', Icon: SiDocker, x: 57.8, y: 48.5, color: '#2496ed', category: 'DevOps / Containers' },
-  { id: 'linux', label: 'Linux', Icon: SiLinux, x: 56.0, y: 67.0, color: '#f59e0b', category: 'Operating System' },
-  { id: 'git', label: 'Git', Icon: SiGit, x: 47.0, y: 76.5, color: '#f05032', category: 'Version Control' }
-]
+  docker: { Icon: SiDocker, x: 57.8, y: 48.5, color: '#2496ed' },
+  linux: { Icon: SiLinux, x: 56.0, y: 67.0, color: '#f59e0b' },
+  git: { Icon: SiGit, x: 47.0, y: 76.5, color: '#f05032' }
+}
+
+const techNodes = items.map((item) => ({ ...item, ...nodeLayout[item.id] }))
 
 
 // Constellation connections (edges between tech nodes)
@@ -243,10 +247,8 @@ export default function Skills() {
       <div className="container">
         {/* Section Header */}
         <div className="skills-header-top reveal-on-scroll">
-          <h2 className="skills-section-big-title">Skills &amp; Technologies</h2>
-          <p className="skills-section-sub">
-            Interactive constellation of core languages, AI frameworks, tools, and platforms
-          </p>
+          <h2 className="skills-section-big-title">{title}</h2>
+          <p className="skills-section-sub">{subtitle}</p>
         </div>
 
         {/* Constellation Star Map Container */}

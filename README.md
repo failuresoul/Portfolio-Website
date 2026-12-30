@@ -96,10 +96,8 @@ Portfolio/
 │   │   ├── Footer.jsx
 │   │   ├── Resume.jsx       # Inline resume page
 │   │   └── ScrollTop.jsx    # Scroll-to-top button
-│   ├── data/
-│   │   └── resume.json      # Resume content
+│   ├── data/                # All site content as JSON
 │   ├── App.jsx              # Page routing, theme engine, scroll reveal observer
-│   ├── App.css
 │   ├── index.css            # Full design system — tokens, animations, components
 │   └── main.jsx
 ├── index.html

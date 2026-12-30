@@ -1,4 +1,5 @@
 import resume from '../data/resume.json'
+import isFilled from '../data/isFilled'
 
 function printResume() {
   // Force desktop-width viewport so mobile/tablet prints like a laptop
@@ -36,7 +37,7 @@ function Entry({ title, date, subtitle, note, links = [], bullets = [] }) {
     <div className="cv-entry">
       <div className="cv-entry-row">
         <h3 className="cv-entry-org">{title}</h3>
-        {date && <span className="cv-entry-date">{date}</span>}
+        {isFilled(date) && <span className="cv-entry-date">{date}</span>}
       </div>
       <div className="cv-entry-row">
         <span className="cv-entry-sub">{subtitle}</span>

@@ -1,0 +1,151 @@
+{
+  "title": "Club & Activities",
+  "subtitle": "Leadership roles, hardware innovation, AI communities, and competitive programming contest management",
+  "roles": [
+    {
+      "role": "Assistant General Secretary",
+      "organization": "KMiNDs | KUET Machine Intelligence and Data Science Community",
+      "period": "2026 – Present",
+      "logo": "kminds_logo.png",
+      "color": "#00d2ff",
+      "category": "Organizing Committee",
+      "desc": "Serving on the Organizing Committee as Assistant General Secretary of KMiNDs (KUET Machine Intelligence and Data Science Community). Driving workshops, AI study circles, competitive machine learning sessions, and data science community initiatives.",
+      "tags": [
+        "AI/ML",
+        "Data Science",
+        "Community Leadership",
+        "Workshops"
+      ]
+    },
+    {
+      "role": "Batch Representative (2K22)",
+      "organization": "HACK — Hardware Acceleration Club of KUET",
+      "period": "2026 – Present",
+      "logo": "hack_logo.png",
+      "color": "#00b4d8",
+      "category": "Organizing Committee",
+      "desc": "Serving on the Organizing Committee as Batch Representative for 2K22 at HACK (Hardware Acceleration Club of KUET). Coordinating embedded hardware events, robotics acceleration, Arduino/microcontroller sessions, and technical collaboration.",
+      "tags": [
+        "Hardware Acceleration",
+        "Robotics",
+        "Embedded Systems",
+        "Batch 2K22"
+      ]
+    },
+    {
+      "role": "Assistant Contest Manager",
+      "organization": "SGIPC — Special Group Interested in Programming Contest",
+      "period": "2026 – Present",
+      "logo": "sgipc_logo.png",
+      "color": "#a855f7",
+      "category": "Organizing Committee",
+      "desc": "Serving on the Organizing Committee as Assistant Contest Manager at SGIPC (Special Group Interested in Programming Contest). Coordinating judge systems, contest logistics, test case verification, live scoreboards, and contestant support.",
+      "tags": [
+        "Competitive Programming",
+        "Contest Management",
+        "Problem Setting",
+        "Judge Systems"
+      ]
+    },
+    {
+      "role": "Event Coordinator",
+      "organization": "IEEE Computer Society, KUET Student Branch",
+      "period": "TODO: start and end dates",
+      "logo": "ieee_cs_logo.png",
+      "color": "#faa41a",
+      "category": "Event Management",
+      "desc": "TODO: what you did in this role",
+      "tags": []
+    },
+    {
+      "role": "Assistant General Secretary",
+      "organization": "Sylhet Association of KUET",
+      "period": "TODO: start and end dates",
+      "logo": "sylhet_association_logo.png",
+      "color": "#8fb35a",
+      "category": "Student Association",
+      "desc": "TODO: what you did in this role",
+      "tags": []
+    }
+  ],
+  "unpublished": {
+    "note": "From the deleted Experience.jsx, never shown on the site. These are course projects, so the job titles must not be used.",
+    "tag": "My Journey",
+    "title": "Experience & Projects",
+    "subtitle": "A timeline of my development journey — from web platforms to robotics.",
+    "items": [
+      {
+        "title": "Full-Stack Developer (Academic Project Lead)",
+        "company": "CampusHive Platform",
+        "period": "Jun 2026 – Jul 2026",
+        "desc": "Architected and developed a comprehensive academic management platform from scratch. Led the full-stack implementation including real-time quiz systems, role-based portals for Admin/Teacher/Student, and the LabTrack submission & grading system.",
+        "skills": [
+          "React",
+          "Node.js",
+          "Socket.io",
+          "MySQL",
+          "Express",
+          "JWT Auth",
+          "REST APIs"
+        ]
+      },
+      {
+        "title": "Backend Engineer",
+        "company": "JudgeMate - Competitive Judge Platform",
+        "period": "Jul 2026 – Sep 2026",
+        "desc": "Designed and built a production-ready competitive programming judge with async queue-based code evaluation supporting C++, Python, and Java. Implemented role-based access control, live scoreboards, badge systems, and external contest synchronization from Codeforces/AtCoder/CodeChef.",
+        "skills": [
+          "Laravel 12",
+          "PHP",
+          "Queue Workers",
+          "MySQL",
+          "Blade",
+          "API Integration",
+          "Redis"
+        ]
+      },
+      {
+        "title": "Robotics Software Developer",
+        "company": "Niryo Robot Project",
+        "period": "Jul 2026 – Sep 2026",
+        "desc": "Developed Python-based control software for the Niryo robotic arm. Implemented precise movement sequences, automated pick-and-place tasks, and camera-assisted object detection for robotic manipulation tasks.",
+        "skills": [
+          "Python",
+          "pyniryo SDK",
+          "ROS",
+          "OpenCV",
+          "Robotics",
+          "Computer Vision"
+        ]
+      },
+      {
+        "title": "Database Designer",
+        "company": "GarmentGuard DB System",
+        "period": "Jul 2026",
+        "desc": "Designed and implemented a relational database schema for garment industry management. Created stored procedures, views, and triggers for inventory tracking, production management, and quality control workflows.",
+        "skills": [
+          "MySQL",
+          "PHP/Laravel",
+          "SQL",
+          "Database Design",
+          "Normalization"
+        ]
+      },
+      {
+        "title": "Competitive Programmer",
+        "company": "Self-driven — Codeforces / AtCoder / CodeChef",
+        "period": "2025 – Present",
+        "desc": "Actively solving algorithmic problems across competitive programming platforms. Focused on mastering advanced data structures, dynamic programming, graph algorithms, and mathematical problem solving in C++.",
+        "skills": [
+          "C++17",
+          "STL",
+          "Algorithms",
+          "DP",
+          "Graph Theory",
+          "Binary Search",
+          "Segment Tree"
+        ]
+      }
+    ]
+  }
+}

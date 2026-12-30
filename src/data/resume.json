@@ -1,16 +1,40 @@
 {
   "name": "Nurul Absar Shadik",
   "email": "nurulabsarshadik65@gmail.com",
-  "phone": { "label": "+880 1746-109666", "href": "tel:+8801746109666" },
+  "phone": {
+    "label": "+880 1746-109666",
+    "href": "tel:+8801746109666"
+  },
   "address": "Lalon Shah Hall, KUET, Khulna, Bangladesh",
   "profiles": [
-    { "label": "github.com/failuresoul", "url": "https://github.com/failuresoul" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/" },
-    { "label": "Kaggle", "url": "https://www.kaggle.com/nurulabsarshadik" },
-    { "label": "Codeforces", "url": "https://codeforces.com/profile/failure_soul" },
-    { "label": "CodeChef", "url": "https://www.codechef.com/users/failure_soul" },
-    { "label": "LeetCode", "url": "https://leetcode.com/u/ajolbelai_absar/" },
-    { "label": "AtCoder", "url": "https://atcoder.jp/users/failure_soul" }
+    {
+      "label": "github.com/failuresoul",
+      "url": "https://github.com/failuresoul"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+    },
+    {
+      "label": "Kaggle",
+      "url": "https://www.kaggle.com/nurulabsarshadik"
+    },
+    {
+      "label": "Codeforces",
+      "url": "https://codeforces.com/profile/failure_soul"
+    },
+    {
+      "label": "CodeChef",
+      "url": "https://www.codechef.com/users/failure_soul"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/ajolbelai_absar/"
+    },
+    {
+      "label": "AtCoder",
+      "url": "https://atcoder.jp/users/failure_soul"
+    }
   ],
   "summary": "Third-year Computer Science and Engineering undergraduate at KUET, interested in machine learning and large language models. Currently building an EMG and webcam-based stroke rehabilitation prototype under faculty supervision, and testing how quantization affects a small math language model. Looking for research assistant and internship roles.",
   "education": [
@@ -37,7 +61,12 @@
     {
       "title": "MuVi Rehab: EMG and vision-guided stroke rehabilitation",
       "date": "Nov 2026 – Present",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/emg_cv_game_rehab_website" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/emg_cv_game_rehab_website"
+        }
+      ],
       "subtitle": "Research prototype. TypeScript, React, Python, FastAPI, MediaPipe, ESP32, Ollama",
       "bullets": [
         "Supervised by Dr. Muhammad Aminul Haque Akhand (KUET) and Dr. Md. Abdul Awal (University of Southern Queensland). Two-person student team with Nafis Ahammad.",
@@ -49,7 +78,12 @@
     {
       "title": "LightReasoner: quantization and math reasoning",
       "date": "Dec 2026",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/LightReasoner" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/LightReasoner"
+        }
+      ],
       "subtitle": "Python, Jupyter, Qwen2.5-Math-1.5B, GSM8K",
       "bullets": [
         "Evaluating the base and instruct versions of Qwen2.5-Math-1.5B on GSM8K at 32-bit, 16-bit, 8-bit and 4-bit precision."
@@ -67,7 +101,12 @@
     {
       "title": "JudgeMate: competitive programming judge",
       "date": "Jul 2026 – Sep 2026",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/JudgeMate" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/JudgeMate"
+        }
+      ],
       "subtitle": "Laravel 12, PHP, MySQL, Tailwind CSS",
       "bullets": [
         "Self-hosted judge that compiles and runs C++, Python and Java submissions in background queue jobs.",
@@ -77,7 +116,12 @@
     {
       "title": "EduCore LMS: learning management system",
       "date": "Nov 2026 – Dec 2026",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/Educore-LMS" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/Educore-LMS"
+        }
+      ],
       "subtitle": "Java 21, Spring Boot, PostgreSQL, Docker, GitHub Actions",
       "bullets": [
         "Led a three-person team. Wrote the JWT authentication, error handling, user management and role dashboards.",
@@ -87,7 +131,12 @@
     {
       "title": "Niryo Ned: multi-modal robot control",
       "date": "Jul 2026 – Sep 2026",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/Niryo-Robot" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/Niryo-Robot"
+        }
+      ],
       "subtitle": "Python, OpenCV, MediaPipe, pyniryo2, Raspberry Pi. Four-person course project",
       "bullets": [
         "Control system for a 6-axis robotic arm with vision-based pick and place that sorts objects by color.",
@@ -97,7 +146,12 @@
     {
       "title": "CampusHive: academic management platform",
       "date": "Jun 2026 – Jul 2026",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/CampusHive" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/CampusHive"
+        }
+      ],
       "subtitle": "React, Node.js, Express.js, Socket.io, MySQL. Team project",
       "bullets": [
         "Admin, teacher and student portals with JWT login, course materials, lab report grading and live quizzes over Socket.io."
@@ -107,8 +161,14 @@
       "title": "FitConnectPro: gym management app",
       "date": "Dec 2025 – Jan 2026",
       "links": [
-        { "label": "Android", "url": "https://github.com/failuresoul/FitConnectPro_Android" },
-        { "label": "Desktop", "url": "https://github.com/failuresoul/FitConnectPro_desktop" }
+        {
+          "label": "Android",
+          "url": "https://github.com/failuresoul/FitConnectPro_Android"
+        },
+        {
+          "label": "Desktop",
+          "url": "https://github.com/failuresoul/FitConnectPro_desktop"
+        }
       ],
       "subtitle": "Java, Android Studio, JavaFX, SQLite",
       "bullets": [
@@ -118,7 +178,12 @@
     {
       "title": "GarmentGuard: factory compliance database",
       "date": "Jul 2026",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/GarmentGuard_DB" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/GarmentGuard_DB"
+        }
+      ],
       "subtitle": "Oracle Database, PL/SQL, PHP",
       "bullets": [
         "Tracks safety audits, worker salaries, grievances and certifications for garment factories across five user roles.",
@@ -128,7 +193,12 @@
     {
       "title": "Customer churn prediction",
       "date": "Jul 2025",
-      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/Churn-Prediction-by-using-ANN" }],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/failuresoul/Churn-Prediction-by-using-ANN"
+        }
+      ],
       "subtitle": "Python, TensorFlow, Keras, Scikit-learn, Pandas",
       "bullets": [
         "Neural network that predicts which bank customers will leave, with about 85% validation accuracy."
@@ -136,36 +206,577 @@
     }
   ],
   "skills": [
-    { "label": "Languages", "items": "Python, C++, C, Java, JavaScript, TypeScript, PHP, SQL, PL/SQL, Swift" },
-    { "label": "Machine learning", "items": "TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, OpenCV, MediaPipe, PyTorch (learning)" },
-    { "label": "Web and mobile", "items": "React, Next.js, Node.js, Express.js, FastAPI, Laravel, Spring Boot, Socket.io, Tailwind CSS, Android" },
-    { "label": "Databases", "items": "MySQL, PostgreSQL, Oracle, SQLite" },
-    { "label": "Tools", "items": "Git, GitHub Actions, Docker, Linux, Kaggle" }
+    {
+      "label": "Languages",
+      "items": "Python, C++, C, Java, JavaScript, TypeScript, PHP, SQL, PL/SQL, Swift"
+    },
+    {
+      "label": "Machine learning",
+      "items": "TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, OpenCV, MediaPipe, PyTorch (learning)"
+    },
+    {
+      "label": "Web and mobile",
+      "items": "React, Next.js, Node.js, Express.js, FastAPI, Laravel, Spring Boot, Socket.io, Tailwind CSS, Android"
+    },
+    {
+      "label": "Databases",
+      "items": "MySQL, PostgreSQL, Oracle, SQLite"
+    },
+    {
+      "label": "Tools",
+      "items": "Git, GitHub Actions, Docker, Linux, Kaggle"
+    }
   ],
   "achievements": [
-    { "title": "Second runner-up (3rd place)", "detail": "First Byte Datathon" },
-    { "title": "First runner-up", "detail": "Sentiment Analysis Competition by MoonLab" },
-    { "title": "Competitive programming", "detail": "Codeforces max rating 1185, CodeChef 2-star, 400+ problems solved across online judges" }
+    {
+      "title": "Second runner-up (3rd place)",
+      "detail": "First Byte Datathon"
+    },
+    {
+      "title": "First runner-up",
+      "detail": "Sentiment Analysis Competition by MoonLab"
+    },
+    {
+      "title": "Competitive programming",
+      "detail": "Codeforces max rating 1185, CodeChef 2-star, 400+ problems solved across online judges"
+    }
   ],
   "leadership": [
     {
       "title": "KMiNDs, KUET Machine Intelligence and Data Science Community",
       "date": "2026 – Present",
       "subtitle": "Assistant General Secretary",
-      "bullets": ["Help run workshops, AI study circles and machine learning competitions."]
+      "bullets": [
+        "Help run workshops, AI study circles and machine learning competitions."
+      ]
     },
     {
       "title": "SGIPC, Special Group Interested in Programming Contest",
       "date": "2026 – Present",
       "subtitle": "Assistant Contest Manager",
-      "bullets": ["Help with contest logistics, judge systems, test case checks and contestant support."]
+      "bullets": [
+        "Help with contest logistics, judge systems, test case checks and contestant support."
+      ]
     },
     {
       "title": "HACK, Hardware Acceleration Club of KUET",
       "date": "2026 – Present",
       "subtitle": "Batch Representative (2K22)",
-      "bullets": ["Help coordinate embedded hardware events and Arduino sessions."]
+      "bullets": [
+        "Help coordinate embedded hardware events and Arduino sessions."
+      ]
+    },
+    {
+      "title": "IEEE Computer Society, KUET Student Branch",
+      "date": "TODO: start and end dates",
+      "subtitle": "Event Coordinator"
+    },
+    {
+      "title": "Sylhet Association of KUET",
+      "date": "TODO: start and end dates",
+      "subtitle": "Assistant General Secretary"
     }
   ],
-  "languages": "Bengali (native), English (professional working proficiency), Hindi (conversational)"
+  "languages": "Bengali (native), English (professional working proficiency), Hindi (conversational)",
+  "home": {
+    "hero": {
+      "status": "Available for Research & Opportunities",
+      "greeting": "Hi, I'm",
+      "nameLines": [
+        [
+          "Nurul",
+          "Absar"
+        ],
+        [
+          "Shadik"
+        ]
+      ],
+      "rolePrefix": "I am an ",
+      "roles": [
+        "AI/ML Researcher",
+        "NLP, LLM & VLM Explorer",
+        "Niryo Robot Explorer",
+        "Full-Stack Developer",
+        "Generative AI Builder",
+        "Competitive Programmer"
+      ],
+      "headline": "CSE Student at KUET · AI/ML Researcher · Full-Stack Developer",
+      "subtitle": [
+        "Exploring ",
+        {
+          "strong": "Artificial Intelligence, Machine Learning, NLP, LLMs, VLMs, Generative AI, and Niryo Robotics"
+        },
+        " while building intelligent, scalable, and impactful systems."
+      ],
+      "focus": [
+        "🤖 AI / ML",
+        "💬 NLP & LLMs",
+        "👁️ VLMs",
+        "🦾 Niryo Robot",
+        "🌐 Full-Stack Dev"
+      ],
+      "projectsButton": "View My Work →",
+      "resumeButton": "📄 My Resume",
+      "stats": [
+        {
+          "value": "400+",
+          "label": "Problems Solved"
+        },
+        {
+          "value": "20+",
+          "label": "Projects"
+        },
+        {
+          "value": "12+",
+          "label": "Languages"
+        }
+      ],
+      "imageAlt": "Nurul Absar Shadik - AI/ML Researcher & Full Stack Developer",
+      "badges": [
+        {
+          "icon": "🧠",
+          "title": "AI/ML Researcher",
+          "subtitle": "NLP · LLM · VLM"
+        },
+        {
+          "icon": "💻",
+          "title": "Full-Stack Developer",
+          "subtitle": "React · Node · Laravel"
+        },
+        {
+          "icon": "🦾",
+          "title": "Niryo Robot & ROS",
+          "subtitle": "6-Axis Arm · Vision"
+        }
+      ]
+    },
+    "about": {
+      "title": "About Me",
+      "headline": [
+        "Building intelligent systems, ",
+        "one idea at a time."
+      ],
+      "paragraphs": [
+        [
+          "Hi, I’m ",
+          {
+            "strong": "Nurul Absar Shadik"
+          },
+          ", a Computer Science & Engineering student at ",
+          {
+            "strong": "KUET"
+          },
+          " focusing on ",
+          {
+            "chip": "Artificial Intelligence"
+          },
+          ", ",
+          {
+            "chip": "Machine Learning"
+          },
+          ", ",
+          {
+            "chip": "NLP"
+          },
+          ", ",
+          {
+            "chip": "LLMs"
+          },
+          ", and ",
+          {
+            "chip": "VLMs"
+          },
+          ". I specialize in turning research concepts into robust production code—spanning deep learning models, natural language architectures, and scalable ",
+          {
+            "chip": "Full-Stack Development"
+          },
+          "."
+        ],
+        [
+          "My current work centers on ",
+          {
+            "chip": "AI/ML Research"
+          },
+          ", particularly large language models, vision-language systems, and ",
+          {
+            "chip": "Robotics (Niryo Robotics)"
+          },
+          " utilizing Python pyniryo and ROS. Beyond research, my foundation in competitive programming (400+ problems solved) instills rigorous algorithmic discipline into everything I build."
+        ]
+      ],
+      "motto": "Build. Research. Experiment. Learn. Repeat.",
+      "tags": [
+        "[ AI / ML ]",
+        "[ NLP & LLMs ]",
+        "[ VLMs ]",
+        "[ Niryo Robotics ]",
+        "[ Full-Stack ]"
+      ],
+      "card": {
+        "name": "NURUL ABSAR SHADIK",
+        "details": [
+          "CSE",
+          "KUET",
+          "Batch 22"
+        ],
+        "judges": [
+          {
+            "id": "atcoder",
+            "label": "AtCoder",
+            "url": "https://atcoder.jp/users/failure_soul"
+          },
+          {
+            "id": "codeforces",
+            "label": "Codeforces",
+            "url": "https://codeforces.com/profile/failure_soul"
+          },
+          {
+            "id": "codechef",
+            "label": "CodeChef",
+            "url": "https://www.codechef.com/users/failure_soul"
+          },
+          {
+            "id": "leetcode",
+            "label": "LeetCode",
+            "url": "https://leetcode.com/u/ajolbelai_absar/"
+          }
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/failuresoul"
+          },
+          {
+            "label": "Kaggle",
+            "url": "https://www.kaggle.com/nurulabsarshadik"
+          },
+          {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+          }
+        ]
+      },
+      "focus": {
+        "title": "Research Focus",
+        "subtitle": "Key areas of current investigation, experimentation, and applied systems.",
+        "items": [
+          {
+            "num": "01",
+            "title": "Machine Learning (ML)",
+            "desc": "Data-driven predictive modeling, tabular intelligence, and classical statistical learning."
+          },
+          {
+            "num": "02",
+            "title": "Deep Learning (DL)",
+            "desc": "Artificial Neural Networks, backpropagation architectures, and representations using PyTorch."
+          },
+          {
+            "num": "03",
+            "title": "Natural Language Processing (NLP)",
+            "desc": "Tokenization, syntax parsing, semantic analysis, and language understanding pipelines."
+          },
+          {
+            "num": "04",
+            "title": "Large Language Models (LLMs)",
+            "desc": "Instruction-tuning, prompt engineering, RAG pipelines, and transformer architectures."
+          },
+          {
+            "num": "05",
+            "title": "Generative AI",
+            "desc": "Diffusion models, synthetic generation, autonomous agent workflows, and creative systems."
+          },
+          {
+            "num": "06",
+            "title": "Vision-Language Models (VLMs)",
+            "desc": "Multimodal perception, image-text alignment, visual reasoning, and grounded robotic vision."
+          }
+        ]
+      }
+    },
+    "education": {
+      "title": "Education",
+      "subtitle": "Academic journey & scholastic milestones",
+      "items": [
+        {
+          "id": "university",
+          "level": "University",
+          "degree": "B.Sc. in Computer Science & Engineering",
+          "institution": "Khulna University of Engineering & Technology (KUET)",
+          "location": "Khulna, Bangladesh",
+          "period": "2023 – Present",
+          "grade": "Ongoing · Batch 22"
+        },
+        {
+          "id": "college",
+          "level": "College (HSC)",
+          "degree": "Higher Secondary Certificate (HSC)",
+          "institution": "Jalalabad Cantonment Public School and College",
+          "location": "Sylhet, Bangladesh",
+          "period": "2020 – 2022",
+          "grade": "GPA 5.00 / 5.00 · Science Group"
+        },
+        {
+          "id": "school",
+          "level": "School (SSC)",
+          "degree": "Secondary School Certificate (SSC)",
+          "institution": "Rukeya Khatun Lyceum School",
+          "location": "Barlekha, Moulvibazar",
+          "period": "2018 – 2020",
+          "grade": "GPA 5.00 / 5.00 · General Scholarship"
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills & Technologies",
+      "subtitle": "Interactive constellation of core languages, AI frameworks, tools, and platforms",
+      "items": [
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "Language / AI"
+        },
+        {
+          "id": "pandas",
+          "label": "Pandas",
+          "category": "Data Science"
+        },
+        {
+          "id": "pytorch",
+          "label": "PyTorch",
+          "category": "Deep Learning / NLP"
+        },
+        {
+          "id": "tensorflow",
+          "label": "TensorFlow",
+          "category": "Deep Learning"
+        },
+        {
+          "id": "opencv",
+          "label": "OpenCV",
+          "category": "Computer Vision / Robotics"
+        },
+        {
+          "id": "sklearn",
+          "label": "Scikit-Learn",
+          "category": "Machine Learning"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "Language"
+        },
+        {
+          "id": "cpp",
+          "label": "C++",
+          "category": "Algorithms / CP"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "category": "Systems / Embedded"
+        },
+        {
+          "id": "php",
+          "label": "PHP",
+          "category": "Backend"
+        },
+        {
+          "id": "react",
+          "label": "React",
+          "category": "Frontend"
+        },
+        {
+          "id": "next",
+          "label": "Next.js",
+          "category": "Full-Stack"
+        },
+        {
+          "id": "html5",
+          "label": "HTML5",
+          "category": "Frontend"
+        },
+        {
+          "id": "css3",
+          "label": "CSS3",
+          "category": "Frontend"
+        },
+        {
+          "id": "tailwind",
+          "label": "Tailwind CSS",
+          "category": "Styling"
+        },
+        {
+          "id": "ts",
+          "label": "TypeScript",
+          "category": "Language / Frontend"
+        },
+        {
+          "id": "js",
+          "label": "JavaScript",
+          "category": "Language / Full-Stack"
+        },
+        {
+          "id": "flutter",
+          "label": "Flutter",
+          "category": "Mobile App"
+        },
+        {
+          "id": "android",
+          "label": "Android",
+          "category": "Mobile Dev"
+        },
+        {
+          "id": "node",
+          "label": "Node.js",
+          "category": "Backend Runtime"
+        },
+        {
+          "id": "express",
+          "label": "Express.js",
+          "category": "Backend API"
+        },
+        {
+          "id": "firebase",
+          "label": "Firebase",
+          "category": "Cloud / BaaS"
+        },
+        {
+          "id": "postgres",
+          "label": "PostgreSQL",
+          "category": "SQL Database"
+        },
+        {
+          "id": "mysql",
+          "label": "MySQL",
+          "category": "Relational DB"
+        },
+        {
+          "id": "mongodb",
+          "label": "MongoDB",
+          "category": "NoSQL Database"
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "DevOps / Containers"
+        },
+        {
+          "id": "linux",
+          "label": "Linux",
+          "category": "Operating System"
+        },
+        {
+          "id": "git",
+          "label": "Git",
+          "category": "Version Control"
+        }
+      ]
+    },
+    "contact": {
+      "title": "Get In Touch",
+      "subtitle": "Open to internships, AI/ML research, software collaborations, and competitive programming initiatives. Email is the easiest way to reach me.",
+      "items": [
+        {
+          "id": "email",
+          "label": "Email",
+          "value": "nurulabsarshadik65@gmail.com",
+          "href": "mailto:nurulabsarshadik65@gmail.com"
+        },
+        {
+          "id": "whatsapp",
+          "label": "WhatsApp",
+          "value": "+880 1746-109666",
+          "href": "https://wa.me/8801746109666"
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "value": "Nurul Absar Shadik",
+          "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+        },
+        {
+          "id": "github",
+          "label": "GitHub",
+          "value": "failuresoul",
+          "href": "https://github.com/failuresoul"
+        },
+        {
+          "id": "location",
+          "label": "Location",
+          "value": "KUET, Khulna, Bangladesh",
+          "href": null
+        }
+      ],
+      "socialTitle": "Connect on Social Networks:",
+      "social": [
+        {
+          "id": "facebook",
+          "href": "https://www.facebook.com/nurulabsar.shadik/",
+          "label": "Facebook"
+        },
+        {
+          "id": "instagram",
+          "href": "https://www.instagram.com/shadik_65/",
+          "label": "Instagram"
+        },
+        {
+          "id": "linkedin",
+          "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/",
+          "label": "LinkedIn"
+        },
+        {
+          "id": "github",
+          "href": "https://github.com/failuresoul",
+          "label": "GitHub"
+        },
+        {
+          "id": "whatsapp",
+          "href": "https://wa.me/8801746109666",
+          "label": "WhatsApp"
+        },
+        {
+          "id": "email",
+          "href": "mailto:nurulabsarshadik65@gmail.com",
+          "label": "Email"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "CSE Undergrad @ KUET · Competitive Programmer · AI/ML Enthusiast",
+      "social": [
+        {
+          "id": "github",
+          "label": "GitHub",
+          "href": "https://github.com/failuresoul"
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+        },
+        {
+          "id": "facebook",
+          "label": "Facebook",
+          "href": "https://www.facebook.com/nurulabsar.shadik/"
+        },
+        {
+          "id": "instagram",
+          "label": "Instagram",
+          "href": "https://www.instagram.com/shadik_65/"
+        },
+        {
+          "id": "whatsapp",
+          "label": "WhatsApp",
+          "href": "https://wa.me/8801746109666"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "href": "mailto:nurulabsarshadik65@gmail.com"
+        }
+      ],
+      "copyright": "Nurul Absar Shadik. All rights reserved.",
+      "credit": "Built with React, Vite & Vanilla CSS"
+    }
+  }
 }
