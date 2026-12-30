@@ -81,23 +81,25 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 ```
 Portfolio/
 ├── public/
+│   ├── _redirects           # Netlify: serve index.html for every route
 │   └── favicon.svg
 ├── src/
 │   ├── assets/              # Profile image, logos
 │   ├── components/
-│   │   ├── Navbar.jsx       # Navigation + theme toggle
+│   │   ├── Layout.jsx       # Header, page content, footer
+│   │   ├── Header.jsx       # Navigation, theme toggle, mobile menu
 │   │   ├── Hero.jsx         # Typewriter hero, floating badges, stats
 │   │   ├── About.jsx        # Narrative, identity card, research focus grid
 │   │   ├── Education.jsx    # Academic timeline
 │   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)
-│   │   ├── Projects.jsx     # Featured project cards
+│   │   ├── ProjectList.jsx  # Project cards
 │   │   ├── ClubActivities.jsx
 │   │   ├── Contact.jsx      # Contact and social links
 │   │   ├── Footer.jsx
-│   │   ├── Resume.jsx       # Inline resume page
 │   │   └── ScrollTop.jsx    # Scroll-to-top button
 │   ├── data/                # All site content as JSON
-│   ├── App.jsx              # Page routing, theme engine, scroll reveal observer
+│   ├── pages/               # Home, Projects, ProjectDetail, Research, Resume, NotFound
+│   ├── App.jsx              # Routes
 │   ├── index.css            # Full design system — tokens, animations, components
 │   └── main.jsx
 ├── index.html

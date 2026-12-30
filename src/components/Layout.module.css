@@ -1,0 +1,49 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--color-bg);
+}
+
+.main {
+  flex: 1;
+  /* Old sections have decoration wider than the screen; clip keeps the page from scrolling sideways */
+  overflow-x: clip;
+  scroll-margin-top: 64px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.skipLink {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--corner);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+@media print {
+  .layout {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+
+  .skipLink {
+    display: none;
+  }
+
+  .main {
+    overflow: visible;
+  }
+}

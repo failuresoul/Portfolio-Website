@@ -60,7 +60,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
 
@@ -2741,9 +2740,6 @@ a {
 
 /* ── Polished Sticky Action Bar (no-print) ── */
 .cv-action-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
   width: 100%;
   background: rgba(10, 10, 18, 0.88);
   backdrop-filter: blur(20px);
@@ -2766,7 +2762,7 @@ a {
   padding: 12px 20px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   box-sizing: border-box;
 }

@@ -1,5 +1,6 @@
 import resume from '../data/resume.json'
 import isFilled from '../data/isFilled'
+import usePageTitle from '../usePageTitle'
 
 function printResume() {
   // Force desktop-width viewport so mobile/tablet prints like a laptop
@@ -59,17 +60,18 @@ function Entry({ title, date, subtitle, note, links = [], bullets = [] }) {
   )
 }
 
-export default function Resume({ onBack }) {
+export default function Resume() {
+  usePageTitle('Resume')
+
   return (
     <div className="cv-page">
-      <header className="cv-action-bar no-print">
+      <div className="cv-action-bar no-print">
         <div className="cv-action-inner">
-          <button className="cv-back-btn" onClick={onBack}>Back to portfolio</button>
           <button className="cv-print-btn" onClick={printResume}>Print or save as PDF</button>
         </div>
-      </header>
+      </div>
 
-      <main className="cv-paper" id="resume-content">
+      <article className="cv-paper" id="resume-content">
         <div className="cv-header">
           <h1 className="cv-name">{resume.name}</h1>
           <div className="cv-contacts">
@@ -121,7 +123,7 @@ export default function Resume({ onBack }) {
         <Section title="Languages">
           <p className="cv-skill-line">{resume.languages}</p>
         </Section>
-      </main>
+      </article>
     </div>
   )
 }

@@ -25,4 +25,8 @@ function styleguide() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), styleguide()],
+  define: {
+    // Shown in the footer as "Last updated"
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
 })

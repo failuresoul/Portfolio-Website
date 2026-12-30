@@ -1,4 +1,5 @@
 import { Fragment, useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import profileImg from '../assets/profile.jpg'
 import resume from '../data/resume.json'
 import RichText from './RichText'
@@ -9,7 +10,7 @@ const { roles } = hero
 // Entrance delay of each word in the name
 const nameDelays = [['0.15s', '0.28s'], ['0.42s']]
 
-export default function Hero({ onViewResume }) {
+export default function Hero() {
   // Dynamic typing effect for roles
   const [roleIndex, setRoleIndex] = useState(0)
   const [currentText, setCurrentText] = useState('')
@@ -97,12 +98,12 @@ export default function Hero({ onViewResume }) {
             </div>
 
             <div className="hero-actions">
-              <a href="#projects" className="btn-primary">
+              <Link to="/#projects" className="btn-primary">
                 {hero.projectsButton}
-              </a>
-              <button className="btn-secondary" onClick={onViewResume}>
+              </Link>
+              <Link to="/resume" className="btn-secondary">
                 {hero.resumeButton}
-              </button>
+              </Link>
             </div>
 
             <div className="hero-stats">
