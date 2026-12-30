@@ -1,0 +1,110 @@
+/* One-hue ramp around the accent, strongest first. Both sets were checked for even lightness
+   steps and for at least 2:1 contrast with the page background. */
+.figure {
+  --step-1: #172baa;
+  --step-2: #2645c3;
+  --step-3: #385ddd;
+  --step-4: #4c75f7;
+  --step-5: #6a91fe;
+  --step-6: #8cadfe;
+
+  display: grid;
+  gap: var(--space-3);
+}
+
+:global([data-theme='dark']) .figure {
+  --step-1: #c6d7ff;
+  --step-2: #9fbafe;
+  --step-3: #779cff;
+  --step-4: #5c81e7;
+  --step-5: #4566ca;
+  --step-6: #2f4cae;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: var(--size-18);
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.bar span {
+  flex-basis: 0;
+  min-width: 4px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-size: var(--size-14);
+  list-style: none;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.value {
+  color: var(--color-text-muted);
+  font-family: var(--font-code);
+  font-size: var(--size-12);
+}
+
+.bar span:nth-child(1),
+.legend li:nth-child(1) .swatch {
+  background: var(--step-1);
+}
+
+.bar span:nth-child(2),
+.legend li:nth-child(2) .swatch {
+  background: var(--step-2);
+}
+
+.bar span:nth-child(3),
+.legend li:nth-child(3) .swatch {
+  background: var(--step-3);
+}
+
+.bar span:nth-child(4),
+.legend li:nth-child(4) .swatch {
+  background: var(--step-4);
+}
+
+.bar span:nth-child(5),
+.legend li:nth-child(5) .swatch {
+  background: var(--step-5);
+}
+
+.bar span:nth-child(6),
+.legend li:nth-child(6) .swatch {
+  background: var(--step-6);
+}
+
+/* Other */
+.bar span:nth-child(7),
+.legend li:nth-child(7) .swatch {
+  background: var(--color-border-strong);
+}
+
+@media (forced-colors: active) {
+  .bar span,
+  .swatch {
+    forced-color-adjust: none;
+  }
+}

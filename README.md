@@ -30,7 +30,7 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 | **Hero** | Name, short introduction, current work, links and photo |
 | **About** | Short introduction, current work and competitive programming profiles |
 | **Education** | Academic timeline at KUET |
-| **Skills** | Interactive 28-node Canvas constellation star map — hover any node to highlight its connections |
+| **Skills** | Skills grouped as text, each linked to the projects that use it, and a bar of my top languages |
 | **Projects** | Project cards with tech stacks and GitHub links |
 | **Experience** | Leadership, competitions and clubs in one list |
 | **Contact** | Email, phone and social links |
@@ -40,7 +40,6 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 
 ## 🚀 Features
 
-- **Interactive Constellation Map** — 28 tech nodes drawn on an HTML5 Canvas with animated starfield background, constellation edges, and hover-to-highlight behavior
 - **Dual Theme Engine** — Smooth light/dark toggle, persisted in `localStorage`
 - **Scroll Reveal Animations** — `IntersectionObserver`-based animations: `reveal-on-scroll`, `reveal-left`, `reveal-right`, `reveal-scale`
 - **Scroll-to-Top Button** — Appears on scroll, smooth UX
@@ -93,7 +92,7 @@ Portfolio/
 │   │   ├── Hero.jsx         # Name, introduction, links and photo
 │   │   ├── About.jsx        # Introduction and profile links; Now.jsx lists current work
 │   │   ├── Education.jsx    # Academic timeline
-│   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)
+│   │   ├── Skills.jsx       # Skill groups; LanguageBar.jsx shows language shares
 │   │   ├── Readme.jsx       # Renders a sanitized GitHub README
 │   │   ├── ProjectCard.jsx  # One project; ProjectGrid lays the cards out
 │   │   ├── Timeline.jsx     # Experience list

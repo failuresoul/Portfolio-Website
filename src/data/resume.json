@@ -370,152 +370,67 @@
         }
       ]
     },
-    "skills": {
-      "title": "Skills & Technologies",
-      "subtitle": "Interactive constellation of core languages, AI frameworks, tools, and platforms",
-      "items": [
-        {
-          "id": "python",
-          "label": "Python",
-          "category": "Language / AI"
-        },
-        {
-          "id": "pandas",
-          "label": "Pandas",
-          "category": "Data Science"
-        },
-        {
-          "id": "pytorch",
-          "label": "PyTorch",
-          "category": "Deep Learning / NLP"
-        },
-        {
-          "id": "tensorflow",
-          "label": "TensorFlow",
-          "category": "Deep Learning"
-        },
-        {
-          "id": "opencv",
-          "label": "OpenCV",
-          "category": "Computer Vision / Robotics"
-        },
-        {
-          "id": "sklearn",
-          "label": "Scikit-Learn",
-          "category": "Machine Learning"
-        },
-        {
-          "id": "java",
-          "label": "Java",
-          "category": "Language"
-        },
-        {
-          "id": "cpp",
-          "label": "C++",
-          "category": "Algorithms / CP"
-        },
-        {
-          "id": "c",
-          "label": "C",
-          "category": "Systems / Embedded"
-        },
-        {
-          "id": "php",
-          "label": "PHP",
-          "category": "Backend"
-        },
-        {
-          "id": "react",
-          "label": "React",
-          "category": "Frontend"
-        },
-        {
-          "id": "next",
-          "label": "Next.js",
-          "category": "Full-Stack"
-        },
-        {
-          "id": "html5",
-          "label": "HTML5",
-          "category": "Frontend"
-        },
-        {
-          "id": "css3",
-          "label": "CSS3",
-          "category": "Frontend"
-        },
-        {
-          "id": "tailwind",
-          "label": "Tailwind CSS",
-          "category": "Styling"
-        },
-        {
-          "id": "ts",
-          "label": "TypeScript",
-          "category": "Language / Frontend"
-        },
-        {
-          "id": "js",
-          "label": "JavaScript",
-          "category": "Language / Full-Stack"
-        },
-        {
-          "id": "flutter",
-          "label": "Flutter",
-          "category": "Mobile App"
-        },
-        {
-          "id": "android",
-          "label": "Android",
-          "category": "Mobile Dev"
-        },
-        {
-          "id": "node",
-          "label": "Node.js",
-          "category": "Backend Runtime"
-        },
-        {
-          "id": "express",
-          "label": "Express.js",
-          "category": "Backend API"
-        },
-        {
-          "id": "firebase",
-          "label": "Firebase",
-          "category": "Cloud / BaaS"
-        },
-        {
-          "id": "postgres",
-          "label": "PostgreSQL",
-          "category": "SQL Database"
-        },
-        {
-          "id": "mysql",
-          "label": "MySQL",
-          "category": "Relational DB"
-        },
-        {
-          "id": "mongodb",
-          "label": "MongoDB",
-          "category": "NoSQL Database"
-        },
-        {
-          "id": "docker",
-          "label": "Docker",
-          "category": "DevOps / Containers"
-        },
-        {
-          "id": "linux",
-          "label": "Linux",
-          "category": "Operating System"
-        },
-        {
-          "id": "git",
-          "label": "Git",
-          "category": "Version Control"
-        }
-      ]
-    },
+    "skills": [
+      {
+        "label": "ML & NLP",
+        "items": [
+          "PyTorch",
+          "TensorFlow",
+          "Keras",
+          "Scikit-learn",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "OpenCV",
+          "MediaPipe",
+          "Ollama"
+        ]
+      },
+      {
+        "label": "Languages",
+        "items": [
+          "Python",
+          "Java",
+          "TypeScript",
+          "JavaScript",
+          "PHP",
+          "PL/SQL",
+          "Swift",
+          "C++",
+          "C"
+        ]
+      },
+      {
+        "label": "Web & Backend",
+        "items": [
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Socket.io",
+          "FastAPI",
+          "Spring Boot",
+          "Laravel",
+          "MySQL",
+          "PostgreSQL",
+          "SQLite",
+          "Oracle Database",
+          "Cloud Firestore"
+        ]
+      },
+      {
+        "label": "Tools & Infra",
+        "items": [
+          "Docker",
+          "GitHub Actions",
+          "ESP32",
+          "Raspberry Pi",
+          "Git",
+          "Linux"
+        ]
+      }
+    ],
     "contact": {
       "title": "Get In Touch",
       "subtitle": "Open to internships, AI/ML research, software collaborations, and competitive programming initiatives. Email is the easiest way to reach me.",

@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import ProjectGrid from '../components/ProjectGrid'
 import { getListedProjects } from '../lib/projects'
+import { findSkill, getProjectsBySkill } from '../lib/skills'
 import page from '../styles/page.module.css'
 import PageMeta from '../components/PageMeta'
 import styles from './Projects.module.css'
@@ -11,13 +12,17 @@ const toParam = (category) => category.toLowerCase()
 
 export default function Projects() {
   const [searchParams] = useSearchParams()
+  // Links from the skills section use ?skill=, the chips below use ?category=. Unknown values show everything.
+  const skill = findSkill(searchParams.get('skill'))
   const param = searchParams.get('category')?.toLowerCase()
-  // An unknown category in the URL shows everything
-  const selected = categories.find((category) => toParam(category) === param)
-  const shown = selected ? projects.filter((project) => project.category === selected) : projects
+  const selected = skill ? undefined : categories.find((category) => toParam(category) === param)
+
+  let shown = projects
+  if (skill) shown = getProjectsBySkill(skill)
+  else if (selected) shown = projects.filter((project) => project.category === selected)
 
   const chips = [
-    { label: 'All', to: '/projects', current: !selected },
+    { label: 'All', to: '/projects', current: !selected && !skill },
     ...categories.map((category) => ({
       label: category,
       to: `/projects?category=${toParam(category)}`,
@@ -43,7 +48,7 @@ export default function Projects() {
       </nav>
 
       <p role="status" className={page.muted}>
-        {shown.length} {shown.length === 1 ? 'project' : 'projects'}
+        {shown.length} {shown.length === 1 ? 'project' : 'projects'}{skill && ` using ${skill}`}
       </p>
       <ProjectGrid projects={shown} heading="h2" />
     </div>

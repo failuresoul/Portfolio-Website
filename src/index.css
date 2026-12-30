@@ -679,167 +679,6 @@ a {
 }
 
 /* ============================
-   SKILLS SECTION (Interactive Tech Constellation)
-============================= */
-.skills-section {
-  background: var(--bg-secondary);
-  position: relative;
-  padding-top: 50px;
-  padding-bottom: 70px;
-  overflow: hidden;
-}
-
-.skills-header-top {
-  margin-bottom: 28px;
-}
-
-.skills-section-big-title {
-  font-size: clamp(34px, 4.5vw, 52px);
-  font-weight: 900;
-  color: var(--text-primary);
-  line-height: 1.1;
-  letter-spacing: -0.5px;
-}
-
-.skills-section-sub {
-  font-size: 16px;
-  color: var(--text-muted);
-  margin-top: 8px;
-}
-
-/* Constellation Canvas & Layout matching user image */
-.constellation-wrapper {
-  position: relative;
-  width: 100%;
-  height: 560px;
-  background: radial-gradient(ellipse at center, rgba(17, 24, 39, 0.8) 0%, rgba(5, 5, 8, 0.98) 100%);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-}
-
-.constellation-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Circular Constellation Nodes */
-.constellation-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  z-index: 2;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.constellation-node:hover,
-.constellation-node.is-active {
-  transform: translate(-50%, -50%) scale(1.18);
-  z-index: 10;
-}
-
-.node-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #0f121a;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-}
-
-.node-icon-svg {
-  font-size: 22px;
-  display: block;
-  transition: transform 0.25s ease;
-}
-
-.constellation-node:hover .node-icon-svg,
-.constellation-node.is-active .node-icon-svg {
-  transform: scale(1.15);
-}
-
-.constellation-node:hover .node-circle,
-.constellation-node.is-active .node-circle {
-  background: #181729;
-}
-
-/* Tooltip Card on Hover */
-.constellation-tooltip {
-  position: absolute;
-  bottom: 18px;
-  right: 24px;
-  background: rgba(18, 18, 28, 0.9);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-color);
-  padding: 10px 18px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  pointer-events: none;
-  animation: fadeIn 0.2s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  z-index: 20;
-}
-
-.tooltip-category {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.tooltip-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-[data-theme="light"] .constellation-wrapper {
-  background: radial-gradient(ellipse at center, #ffffff 0%, #f1f5f9 100%);
-  border-color: rgba(109, 40, 217, 0.2);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
-}
-
-/* Crisp white circular nodes with soft drop shadows in light mode */
-[data-theme="light"] .node-circle {
-  background: #ffffff;
-  border: 1.5px solid rgba(15, 23, 42, 0.14);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
-}
-
-[data-theme="light"] .constellation-node:hover .node-circle,
-[data-theme="light"] .constellation-node.is-active .node-circle {
-  background: #f8fafc;
-  border-color: var(--accent-primary);
-}
-
-/* Adapt Next.js and Express.js to dark in light mode so they are crisp and visible on white */
-[data-theme="light"] .node-next .node-icon-svg,
-[data-theme="light"] .node-express .node-icon-svg {
-  color: #0f172a !important;
-}
-
-[data-theme="light"] .constellation-tooltip {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(109, 40, 217, 0.2);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
-}
-
-/* ============================
    CONTACT SECTION
 ============================= */
 .contact-header-top {
@@ -1487,10 +1326,6 @@ a {
     padding: 64px 0;
   }
 
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
   .cv-paper {
     padding: 32px 28px 40px;
   }
@@ -1888,16 +1723,6 @@ a {
     gap: 6px;
   }
 
-  /* Skills */
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skills-tabs {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
   /* Contact */
   .contact-item {
     padding: 14px 16px;
@@ -1917,7 +1742,6 @@ a {
 
   /* Section headings */
   .education-section-big-title,
-  .skills-section-big-title,
   .contact-section-big-title {
     font-size: clamp(28px, 7vw, 40px);
   }
@@ -1962,7 +1786,6 @@ a {
 
   /* Headings */
   .education-section-big-title,
-  .skills-section-big-title,
   .contact-section-big-title {
     font-size: clamp(24px, 8vw, 34px);
   }
@@ -1991,20 +1814,6 @@ a {
   .navbar-cta {
     padding: 6px 10px;
     font-size: 11px;
-  }
-
-  /* Skills constellation */
-  .constellation-wrapper {
-    height: 360px;
-  }
-
-  .node-circle {
-    width: 34px;
-    height: 34px;
-  }
-
-  .node-icon-svg {
-    font-size: 16px;
   }
 
   /* Education */
@@ -2050,7 +1859,6 @@ a {
 
   /* Section headings */
   .education-section-big-title,
-  .skills-section-big-title,
   .contact-section-big-title {
     font-size: 22px;
     letter-spacing: -0.3px;
@@ -2073,11 +1881,8 @@ a {
   .cv-action-bar,
   .navbar,
   .education-section,
-  .skills-section,
   .contact-section,
   .footer,
-  canvas,
-  .constellation-wrapper,
   .animated-bg {
     display: none !important;
   }
