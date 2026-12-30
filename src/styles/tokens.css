@@ -1,31 +1,10 @@
 /* Design tokens. Color tokens change with the theme; everything else is shared.
    [data-theme] also works on any element, so one page can show both themes. */
 
-/* Arial stretched to the size of Inter, so text does not move when Inter finishes loading */
-@font-face {
-  font-family: 'Inter Fallback';
-  src: local('Arial');
-  font-weight: 400 500;
-  size-adjust: 106%;
-  ascent-override: 91.5%;
-  descent-override: 22.8%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Inter Fallback';
-  src: local('Arial Bold');
-  font-weight: 600 700;
-  size-adjust: 100.8%;
-  ascent-override: 96%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-
 :root {
   /* Fonts */
   --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-code: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-code: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* Type scale: the name is the size in px at the default browser setting */
   --size-12: 0.75rem;

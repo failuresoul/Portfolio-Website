@@ -1,21 +1,23 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { FaArrowUp } from 'react-icons/fa6'
+import styles from './ScrollTop.module.css'
+
+const SHOW_AFTER_PX = 400
 
 export default function ScrollTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const handler = () => setVisible(window.scrollY > 400)
-    window.addEventListener('scroll', handler)
-    return () => window.removeEventListener('scroll', handler)
+    const onScroll = () => setVisible(window.scrollY > SHOW_AFTER_PX)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  if (!visible) return null
+
   return (
-    <button
-      className={`scroll-top ${visible ? 'visible' : ''}`}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label="Scroll to top"
-    >
-      ↑
+    <button type="button" className={styles.button} aria-label="Back to top" onClick={() => window.scrollTo(0, 0)}>
+      <FaArrowUp aria-hidden="true" />
     </button>
   )
 }

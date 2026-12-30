@@ -17,6 +17,11 @@ export default function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    // Color of the browser bar on phones; both tags get the chosen theme, which can differ from the system
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--color-bg')
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = background
+    })
   }, [theme])
 
   useEffect(() => {

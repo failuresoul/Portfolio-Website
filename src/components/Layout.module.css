@@ -7,8 +7,6 @@
 
 .main {
   flex: 1;
-  /* Old sections have decoration wider than the screen; clip keeps the page from scrolling sideways */
-  overflow-x: clip;
   scroll-margin-top: 64px;
 }
 
@@ -25,6 +23,7 @@
   border-radius: var(--corner);
   background: var(--color-accent);
   color: var(--color-on-accent);
+  text-decoration: none;
   transform: translateY(-200%);
 }
 
@@ -41,9 +40,5 @@
 
   .skipLink {
     display: none;
-  }
-
-  .main {
-    overflow: visible;
   }
 }

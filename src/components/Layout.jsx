@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
-import useScrollReveal from '../useScrollReveal'
 import Footer from './Footer'
 import Header from './Header'
 import styles from './Layout.module.css'
@@ -13,7 +12,6 @@ export default function Layout() {
   const { pathname } = useLocation()
   const mainRef = useRef(null)
   const lastPathname = useRef(pathname)
-  useScrollReveal(pathname)
 
   // After moving to another page, keyboard and screen reader users continue from its content
   useEffect(() => {

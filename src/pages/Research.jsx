@@ -7,7 +7,7 @@ import page from '../styles/page.module.css'
 export default function Research() {
   return (
     <div className={page.page}>
-      <PageMeta title="Research" />
+      <PageMeta path="/research" />
       <h1 className={page.title}>Research</h1>
 
       <section className={page.section}>

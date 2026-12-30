@@ -5,10 +5,10 @@ import publications from '../data/publications.json'
 const STATUSES = ['Published', 'Accepted', 'Under review', 'In preparation', 'Shared task']
 
 // [{ status, items }], without empty groups. Entries whose status is still a TODO are left out.
-export function getPublicationGroups() {
+export function getPublicationGroups(items = publications) {
   return STATUSES.map((status) => ({
     status,
-    items: publications.filter((item) => item.status === status),
+    items: items.filter((item) => item.status === status),
   })).filter((group) => group.items.length > 0)
 }
 

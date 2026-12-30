@@ -42,7 +42,8 @@ export default function CompetitiveProgramming() {
         </tbody>
       </table>
       <p className={page.muted}>
-        Read from each platform on <time dateTime={updated}>{formatDate(updated)}</time>.
+        Read from each platform on <time dateTime={updated}>{formatDate(updated)}</time>. VJudge collects problems
+        from many judges, so some of them may also be counted in the other rows.
       </p>
     </section>
   )

@@ -1,112 +1,42 @@
 [
   {
-    "type": "Competition",
-    "title": "Shared task participant",
-    "org": "BLP-2027",
-    "start": "Dec 2026",
-    "end": "Present",
-    "summary": "Working on Task 1 and Task 2, on Bangla language processing.",
-    "link": "/research",
-    "logo": null
-  },
-  {
-    "type": "Leadership",
-    "title": "Team lead, EduCore LMS",
-    "org": "CSE 3220, KUET",
-    "start": "Nov 2026",
-    "end": "Dec 2026",
-    "summary": "Led a team of three, and reviewed and merged branches. Built with Spring Boot, PostgreSQL, Docker and CI/CD.",
-    "link": "/projects/educore-lms",
-    "logo": null
-  },
-  {
-    "type": "Club",
     "title": "Assistant General Secretary",
     "org": "KMiNDs, KUET Machine Intelligence and Data Science Community",
     "start": "2026",
     "end": "Present",
-    "summary": "Help run workshops, AI study circles and machine learning competitions.",
-    "link": null,
+    "summary": "Organize workshops, AI study circles and machine learning competitions with the committee.",
     "logo": "kminds_logo.webp"
   },
   {
-    "type": "Club",
     "title": "Assistant Contest Manager",
     "org": "SGIPC, Special Group Interested in Programming Contest",
     "start": "2026",
     "end": "Present",
-    "summary": "Help with contest logistics, judge systems, test case checks and contestant support.",
-    "link": null,
+    "summary": "Coordinate contest logistics, judge systems, test case checks and contestant support.",
     "logo": "sgipc_logo.webp"
   },
   {
-    "type": "Club",
     "title": "Batch Representative (2K22)",
     "org": "HACK, Hardware Acceleration Club of KUET",
     "start": "2026",
     "end": "Present",
-    "summary": "Help coordinate embedded hardware events and Arduino sessions.",
-    "link": null,
+    "summary": "Coordinate embedded hardware events and Arduino sessions.",
     "logo": "hack_logo.webp"
   },
   {
-    "type": "Club",
     "title": "Event Coordinator",
     "org": "IEEE Computer Society, KUET Student Branch",
-    "start": "TODO: start date",
-    "end": "TODO: end date or Present",
+    "start": "2026",
+    "end": "Present",
     "summary": "Coordinate the events of the student branch.",
-    "link": null,
     "logo": "ieee_cs_logo.webp"
   },
   {
-    "type": "Club",
     "title": "Assistant General Secretary",
     "org": "Sylhet Association of KUET",
-    "start": "TODO: start date",
-    "end": "TODO: end date or Present",
-    "summary": "Community of students from the Sylhet region. I also built its website.",
-    "link": "/projects/sylhet-association",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Serve the community of students from the Sylhet region, and built the association's website.",
     "logo": "sylhet_association_logo.webp"
-  },
-  {
-    "type": "Competition",
-    "title": "Second runner-up (3rd place)",
-    "org": "First Byte Datathon",
-    "start": "TODO: date",
-    "end": null,
-    "summary": "TODO: the task and your approach",
-    "link": null,
-    "logo": null
-  },
-  {
-    "type": "Competition",
-    "title": "First runner-up",
-    "org": "Sentiment Analysis Competition by MoonLab",
-    "start": "TODO: date",
-    "end": null,
-    "summary": "TODO: the task and your approach",
-    "link": null,
-    "logo": null
-  },
-  {
-    "type": "Research",
-    "title": "TODO: research role, if you have an official one",
-    "org": "TODO: lab or supervisor",
-    "start": "TODO: start date",
-    "end": "TODO: end date or Present",
-    "summary": "TODO: what you do",
-    "link": null,
-    "logo": null
-  },
-  {
-    "type": "Teaching",
-    "title": "TODO: teaching or tutoring, or delete this entry",
-    "org": "TODO: where",
-    "start": "TODO: start date",
-    "end": "TODO: end date or Present",
-    "summary": "TODO: what you teach",
-    "link": null,
-    "logo": null
   }
 ]

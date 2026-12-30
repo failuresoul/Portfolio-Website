@@ -5,7 +5,7 @@ import styles from './NotFound.module.css'
 export default function NotFound() {
   return (
     <div className={styles.page}>
-      <PageMeta title="Page not found" />
+      <PageMeta />
       <p className={styles.code}>404</p>
       <h1 className={styles.title}>Page not found</h1>
       <p className={styles.text}>This page does not exist, or its address has changed.</p>

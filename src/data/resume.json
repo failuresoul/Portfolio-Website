@@ -5,7 +5,7 @@
     "label": "+880 1746-109666",
     "href": "tel:+8801746109666"
   },
-  "address": "Lalon Shah Hall, KUET, Khulna, Bangladesh",
+  "address": "KUET, Khulna, Bangladesh",
   "pdf": "/Nurul_Absar_Shadik_CV.pdf",
   "profiles": [
     "https://shadikwebsite.netlify.app",
@@ -13,7 +13,7 @@
     "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/",
     "https://www.kaggle.com/nurulabsarshadik"
   ],
-  "summary": "Third-year Computer Science and Engineering undergraduate at KUET, interested in machine learning and large language models. Currently building an EMG and webcam-based stroke rehabilitation prototype under faculty supervision, and testing how quantization affects a small math language model. Looking for research assistant and internship roles.",
+  "summary": "Third-year Computer Science and Engineering undergraduate at KUET with project experience in machine learning, language models and full-stack development. Current work includes a webcam and EMG prototype for stroke rehabilitation, under faculty supervision, and a study of how quantization affects a math language model. Seeking research assistant and internship roles in machine learning and language models.",
   "researchInterests": [
     "How quantization changes the accuracy of small language models",
     "Whether LLM guardrails hold when the same request is written in another script",
@@ -46,11 +46,42 @@
     }
   ],
   "cvProjects": [
-    "judgemate",
-    "educore-lms",
-    "niryo-robot",
-    "campushive",
-    "confpulse"
+    {
+      "slug": "educore-lms",
+      "bullets": [
+        "Led a team of three, and reviewed and merged branches through pull requests with required checks.",
+        "Built the JWT authentication, error handling, user management and role dashboards.",
+        "Set up Docker, continuous integration with 178 automated tests, and deployment to Render."
+      ]
+    },
+    {
+      "slug": "judgemate",
+      "bullets": [
+        "Built a self-hosted contest judge that compiles and runs C++, Python and Java submissions in background queue jobs.",
+        "Implemented admin, problem setter and contestant roles with live scoreboards, and contest listings from Codeforces, AtCoder and CodeChef."
+      ]
+    },
+    {
+      "slug": "niryo-robot",
+      "bullets": [
+        "Developed vision, hand gesture and voice control for a 6-axis robotic arm in a team of four.",
+        "The robot sorts objects by color without human help and accepts voice commands in English and Bangla."
+      ]
+    },
+    {
+      "slug": "campushive",
+      "bullets": [
+        "Developed an academic platform with separate admin, teacher and student portals as part of a team.",
+        "It offers live quizzes over Socket.io, lab report grading with written feedback, and bulk student import from CSV."
+      ]
+    },
+    {
+      "slug": "confpulse",
+      "bullets": [
+        "Built an iOS app with live countdowns to AI conference deadlines and an offline copy of the list.",
+        "Implemented team workspaces where leaders assign tasks, with tasks and links synced in real time through Firestore."
+      ]
+    }
   ],
   "skills": [
     {
@@ -59,7 +90,7 @@
     },
     {
       "label": "Machine learning",
-      "items": "TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, OpenCV, MediaPipe, PyTorch (learning)"
+      "items": "PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, OpenCV, MediaPipe"
     },
     {
       "label": "Web and mobile",
@@ -75,8 +106,20 @@
     }
   ],
   "languages": "Bengali (native), English (professional working proficiency), Hindi (conversational)",
+  "pageDescriptions": {
+    "home": "Nurul Absar Shadik, Computer Science and Engineering undergraduate at KUET. Projects and research in machine learning, language models and full-stack development.",
+    "projects": "Projects by Nurul Absar Shadik: language models, full-stack web apps, mobile apps and robotics, with code and short case studies.",
+    "research": "Research by Nurul Absar Shadik on small language models, LLM guardrails, Bangla language processing and rehabilitation games.",
+    "resume": "CV of Nurul Absar Shadik, Computer Science and Engineering undergraduate at KUET. Read it online or download the PDF."
+  },
+  "knowsAbout": [
+    "Large language models",
+    "Model quantization",
+    "LLM safety",
+    "Bangla natural language processing",
+    "Full-stack web development"
+  ],
   "home": {
-    "description": "Nurul Absar Shadik, Computer Science and Engineering undergraduate at KUET. Projects and research in machine learning, language models and full-stack development.",
     "intro": "CSE undergraduate at KUET working on LLM safety, Bangla NLP and efficient models, and the full-stack tools around them.",
     "links": [
       {
@@ -131,7 +174,7 @@
     },
     "skills": [
       {
-        "label": "ML & NLP",
+        "label": "ML and NLP",
         "items": [
           "PyTorch",
           "TensorFlow",
@@ -160,7 +203,7 @@
         ]
       },
       {
-        "label": "Web & Backend",
+        "label": "Web and backend",
         "items": [
           "React",
           "Next.js",
@@ -179,7 +222,7 @@
         ]
       },
       {
-        "label": "Tools & Infra",
+        "label": "Tools and infrastructure",
         "items": [
           "Docker",
           "GitHub Actions",

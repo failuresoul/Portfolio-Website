@@ -1,0 +1,26 @@
+name: Refresh data
+
+# Rebuilds the live site so it shows new GitHub and competitive programming data.
+# Every run is a Netlify production deploy, which costs 15 of the 300 free credits per month.
+# Weekly uses about 65 credits. Daily ("0 0 * * *") would need about 450 and pause the site.
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start a Netlify build
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::Add the NETLIFY_BUILD_HOOK secret, see README.md"
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$NETLIFY_BUILD_HOOK"

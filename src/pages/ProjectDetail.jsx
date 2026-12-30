@@ -33,7 +33,7 @@ export default function ProjectDetail() {
 
   return (
     <article key={slug} className={page.page}>
-      <PageMeta title={project.title} description={project.oneLiner} />
+      <PageMeta path={`/projects/${slug}`} />
 
       <header className={styles.header}>
         <h1 className={page.title}>{project.title}</h1>

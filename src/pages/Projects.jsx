@@ -32,7 +32,7 @@ export default function Projects() {
 
   return (
     <div className={page.page}>
-      <PageMeta title="Projects" />
+      <PageMeta path="/projects" />
       <h1 className={page.title}>Projects</h1>
 
       <nav aria-label="Filter by category">

@@ -1,6 +1,7 @@
 // GitHub data collected at build time by scripts/fetch-github.mjs.
-// "virtual:github-data" and "virtual:github-readmes" are provided by the buildData plugin in vite.config.js.
+// "virtual:github-data" and "virtual:github-readmes" are provided by scripts/build-data-plugin.mjs.
 import data from 'virtual:github-data'
+import readmes from 'virtual:github-readmes'
 
 // All public repos, most recently pushed first
 export function getRepos() {
@@ -12,10 +13,10 @@ export function getRepo(name) {
   return data.repos.find((repo) => repo.name.toLowerCase() === name.toLowerCase())
 }
 
-// README of a configured project as markdown, or undefined. Loaded on demand because the texts are long.
+// README of a configured project as sanitized HTML, or undefined. Each one is a separate file, loaded on demand.
 export async function getReadme(name) {
-  const { default: readmes } = await import('virtual:github-readmes')
-  return readmes[name.toLowerCase()]
+  const module = await readmes[name.toLowerCase()]?.()
+  return module?.default
 }
 
 // Total bytes per language over all repos, largest first: [{ name, bytes }]

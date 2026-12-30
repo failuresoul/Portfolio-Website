@@ -1,3 +1,4 @@
+import Achievements from '../components/Achievements'
 import About from '../components/About'
 import CompetitiveProgramming from '../components/CompetitiveProgramming'
 import Contact from '../components/Contact'
@@ -13,7 +14,7 @@ import PageMeta from '../components/PageMeta'
 export default function Home() {
   return (
     <>
-      <PageMeta />
+      <PageMeta path="/" />
       <Hero />
       <About />
       <Education />
@@ -21,6 +22,7 @@ export default function Home() {
       <SelectedResearch />
       <SelectedProjects />
       <Timeline />
+      <Achievements />
       <CompetitiveProgramming />
       <Contact />
       <ScrollTop />

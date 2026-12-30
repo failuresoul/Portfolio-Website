@@ -33,10 +33,6 @@
   line-height: 1.4;
 }
 
-.title a {
-  font-weight: inherit;
-}
-
 .org {
   color: var(--color-text-muted);
   font-size: var(--size-14);

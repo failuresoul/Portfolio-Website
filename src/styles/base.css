@@ -1,5 +1,5 @@
 /* Reset and element defaults. Needs tokens.css.
-   Not loaded on the main site yet: it would restyle the sections that still use index.css. */
+   :where() keeps the link styles weak, so any CSS Module class can override them. */
 
 *,
 *::before,
@@ -71,11 +71,6 @@ h4 {
   overflow-wrap: break-word;
 }
 
-ul[class],
-ol[class] {
-  list-style: none;
-}
-
 img,
 svg {
   display: block;
@@ -94,14 +89,14 @@ select {
   color: inherit;
 }
 
-a {
+:where(a) {
   color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
-a:hover {
+:where(a:hover) {
   color: var(--color-accent-hover);
   text-decoration-thickness: 2px;
 }

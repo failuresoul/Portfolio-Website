@@ -90,7 +90,7 @@
     ],
     "highlights": [
       "Nine rehabilitation games controlled by hand and arm movement.",
-      "Difficulty adapts through staircase and Bayesian engines, inside a safety layer.",
+      "Two engines, a staircase and a Bayesian one, adapt the difficulty, and a safety layer can overrule them.",
       "Webcam video never leaves the browser."
     ],
     "links": {
@@ -100,7 +100,7 @@
     },
     "image": null,
     "featured": true,
-    "problem": "After a stroke, much of the arm and hand practice happens at home, where it is hard to know if a movement was done well or to keep the right level.",
+    "problem": "After a stroke, much of the arm and hand practice happens at home. There it is hard to know if a movement was done well, or to keep the exercises at the right level.",
     "approach": "The browser tracks hand and arm landmarks with MediaPipe. A FastAPI server adapts each game, and a local language model writes a session report in English or Bangla.",
     "result": "Working research prototype. Validation is in progress, and it has not been tested with patients."
   },
@@ -131,7 +131,7 @@
     },
     "image": null,
     "featured": true,
-    "problem": "Running a programming contest needs problem management, automatic judging and live standings in one place.",
+    "problem": "A programming contest needs a set of problems, automatic judging and live standings in one place.",
     "approach": "Laravel handles roles, contests and problems. Each submission becomes a queue job that runs the code against the test cases.",
     "result": "TODO: who used it, or what it can handle"
   },
@@ -152,9 +152,9 @@
       "MySQL"
     ],
     "highlights": [
-      "Live quizzes that teachers start and students take in real time over Socket.io.",
-      "LabTrack: students submit lab reports, teachers grade them with written feedback.",
-      "Bulk student import from CSV, with automatic roll numbers."
+      "Teachers start live quizzes, and students take them in real time over Socket.io.",
+      "In LabTrack, students submit lab reports and teachers grade them with written feedback.",
+      "Admins import students in bulk from a CSV file, and roll numbers are created automatically."
     ],
     "links": {
       "demo": null,
@@ -195,7 +195,7 @@
     "image": null,
     "featured": false,
     "problem": "A course needs materials, assignments, quizzes and progress tracking with different rights for admins, teachers and students.",
-    "approach": "Spring Boot REST API with stateless JWT login and PostgreSQL. The team split the modules and merged through pull requests with required checks.",
+    "approach": "The REST API uses Spring Boot, PostgreSQL and stateless JWT login. The team split the modules and merged through pull requests with required checks.",
     "result": "121 unit tests and 57 integration tests pass, and the app deploys to Render from the main branch."
   },
   {
@@ -225,8 +225,8 @@
     "image": null,
     "featured": false,
     "problem": "Research teams track conference deadlines, tasks and papers in separate places.",
-    "approach": "SwiftUI with MVVM and async/await. Firestore listeners keep teams, tasks and links up to date, and the only third-party package is the Firebase SDK.",
-    "result": "Submitted as my Mobile Computing Laboratory project (CSE 3218)."
+    "approach": "The app uses SwiftUI with MVVM and async/await. Firestore listeners keep teams, tasks and links up to date. The only third-party package is the Firebase SDK.",
+    "result": "I submitted it as my Mobile Computing Laboratory project (CSE 3218)."
   },
   {
     "slug": "niryo-robot",
@@ -341,8 +341,8 @@
     },
     "image": null,
     "featured": false,
-    "problem": "My first deep learning project, built to learn how a neural network handles a classification task.",
-    "approach": "Encoded and scaled the customer table, then trained a dense network in Keras and logged the runs with TensorBoard.",
+    "problem": "I was new to machine learning and built this to learn how a neural network handles a classification task.",
+    "approach": "I encoded and scaled the customer table, then trained a dense network in Keras and logged the runs with TensorBoard.",
     "result": "About 85% validation accuracy."
   },
   {
@@ -408,7 +408,7 @@
     "image": null,
     "featured": false,
     "problem": "The association needed one place for notices, membership, fundraising and emergency contacts.",
-    "approach": "Plain PHP with PDO and a MySQL database of 10 tables, split into a public site and an admin area.",
+    "approach": "The site uses plain PHP with PDO and a MySQL database with 10 tables. It has a public part and an admin area.",
     "result": "TODO: is it live, and how many members use it"
   }
 ]

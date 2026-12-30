@@ -3,29 +3,17 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
 import { preview } from 'vite'
+import { launchBrowser } from './browser.mjs'
 
 const MAX_PAGES = 2
 const root = fileURLToPath(new URL('..', import.meta.url))
 const { name, pdf } = JSON.parse(await readFile(new URL('../src/data/resume.json', import.meta.url), 'utf8'))
 
-// Use Playwright's own browser if it is installed, otherwise Chrome or Edge
-async function launch() {
-  for (const channel of [undefined, 'chrome', 'msedge']) {
-    try {
-      return await chromium.launch({ channel })
-    } catch {
-      // Not installed, try the next one
-    }
-  }
-  throw new Error('No browser found. Run: npx playwright install chromium')
-}
-
 const server = await preview({ root, logLevel: 'error', preview: { port: 4178, open: false } })
 let browser
 try {
-  browser = await launch()
+  browser = await launchBrowser()
   const page = await browser.newPage({ colorScheme: 'light' })
   await page.goto(new URL('/resume', server.resolvedUrls.local[0]).href, { waitUntil: 'networkidle' })
   await page.getByRole('heading', { level: 1, name }).waitFor()

@@ -1,11 +1,28 @@
-import resume from '../data/resume.json'
+import { getPage, NOT_FOUND_TITLE } from '../lib/pages'
 
-// React moves these tags into <head>. The static ones in index.html are removed in main.jsx.
-export default function PageMeta({ title, description = resume.home.description }) {
+// React moves these tags into <head>. The build writes the same tags into the HTML of each route for
+// search engines and link previews; main.jsx removes those before the app starts.
+export default function PageMeta({ path }) {
+  const page = getPage(path)
+
+  if (!page) {
+    return (
+      <>
+        <title>{NOT_FOUND_TITLE}</title>
+        <meta name="robots" content="noindex" />
+      </>
+    )
+  }
+
+  const url = __SITE_URL__ + page.path
   return (
     <>
-      <title>{title ? `${title} | ${resume.name}` : `${resume.name} | Portfolio`}</title>
-      <meta name="description" content={description} />
+      <title>{page.title}</title>
+      <meta name="description" content={page.description} />
+      <link rel="canonical" href={url} />
+      <meta property="og:title" content={page.title} />
+      <meta property="og:description" content={page.description} />
+      <meta property="og:url" content={url} />
     </>
   )
 }

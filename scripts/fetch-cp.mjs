@@ -89,7 +89,7 @@ async function fetchLeetcode(handle) {
 }
 
 async function fetchVjudge(handle) {
-  // VJudge has no ratings. An unknown handle returns an HTML page, which fails to parse.
+  // VJudge has no ratings, and its count covers problems from many judges. An unknown handle returns an HTML page, which fails to parse.
   const { acRecords } = await getJson(`https://vjudge.net/user/solveDetail/${handle}`)
   const solved = Object.values(acRecords).reduce((sum, problems) => sum + new Set(problems).size, 0)
   return { rating: null, maxRating: null, rank: null, solved }
@@ -122,8 +122,8 @@ const PLATFORMS = [
   },
   {
     platform: 'VJudge',
-    handle: null, // TODO: VJudge handle
-    url: null, // TODO: https://vjudge.net/user/<handle>
+    handle: 'noob_shadik',
+    url: 'https://vjudge.net/user/noob_shadik',
     load: fetchVjudge,
   },
 ]

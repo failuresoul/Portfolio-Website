@@ -4,9 +4,9 @@ import { getRepo } from './github'
 
 const repoUrl = (name) => `https://github.com/failuresoul/${name}`
 
-// Joins one config entry with its GitHub repo. Anything set in the config wins.
-function merge(entry) {
-  const repo = isFilled(entry.repo) ? getRepo(entry.repo) : undefined
+// Joins one config entry with its GitHub repo, which is undefined if it was not found.
+// Anything set in the config wins.
+export function mergeProject(entry, repo) {
   return {
     ...entry,
     links: { ...entry.links, demo: entry.links.demo ?? repo?.homepage ?? null },
@@ -26,7 +26,7 @@ function merge(entry) {
   }
 }
 
-const projects = config.map(merge)
+const projects = config.map((entry) => mergeProject(entry, isFilled(entry.repo) ? getRepo(entry.repo) : undefined))
 
 // Every project in config order, drafts included. scripts/fetch-github.mjs logs missing repos during the build.
 export function getProjects() {

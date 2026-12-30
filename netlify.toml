@@ -1,0 +1,29 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Every route has its own HTML file. Other addresses get the app, which shows "Page not found".
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# These files have a hash in their name, so browsers can keep them for a year
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# script-src: the hash belongs to the theme script in index.html. If you change that script, "npm test" fails and
+# shows the new hash.
+# img-src: READMEs on project pages load their images from GitHub; data: is for small images inside the bundle.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-+HhZHMwE9L9xN+NT6fRl9EdIRIDGyG/S8QTBf7ZWV8I='; style-src 'self'; img-src 'self' data: https://raw.githubusercontent.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

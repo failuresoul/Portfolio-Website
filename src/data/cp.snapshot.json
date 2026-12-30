@@ -8,7 +8,7 @@
       "maxRating": 1185,
       "rank": "newbie",
       "solved": 179,
-      "fetchedAt": "2026-12-30T10:46:00.968Z"
+      "fetchedAt": "2026-12-30T10:53:35.978Z"
     },
     {
       "platform": "AtCoder",
@@ -18,7 +18,7 @@
       "maxRating": 135,
       "rank": null,
       "solved": 31,
-      "fetchedAt": "2026-12-30T10:46:00.929Z"
+      "fetchedAt": "2026-12-30T10:53:36.217Z"
     },
     {
       "platform": "CodeChef",
@@ -28,7 +28,7 @@
       "maxRating": 1479,
       "rank": null,
       "solved": 20,
-      "fetchedAt": "2026-12-30T10:46:00.693Z"
+      "fetchedAt": "2026-12-30T10:53:35.754Z"
     },
     {
       "platform": "LeetCode",
@@ -38,7 +38,17 @@
       "maxRating": 1455,
       "rank": null,
       "solved": 26,
-      "fetchedAt": "2026-12-30T10:46:01.040Z"
+      "fetchedAt": "2026-12-30T10:53:35.748Z"
+    },
+    {
+      "platform": "VJudge",
+      "handle": "noob_shadik",
+      "url": "https://vjudge.net/user/noob_shadik",
+      "rating": null,
+      "maxRating": null,
+      "rank": null,
+      "solved": 281,
+      "fetchedAt": "2026-12-30T10:53:35.613Z"
     }
   ]
 }
