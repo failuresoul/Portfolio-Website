@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import emailjs from '@emailjs/browser'
 import {
   FaEnvelope,
   FaWhatsapp,
@@ -87,62 +85,18 @@ const socialLinks = [
   }
 ]
 
-
-// ─────────────────────────────────────────────────────────────
-//  EmailJS Setup (https://www.emailjs.com)
-//  1. Create a FREE account at emailjs.com
-//  2. Add a Gmail service → copy the Service ID below
-//  3. Create an Email Template with variables:
-//       {{from_name}}  {{from_email}}  {{message}}
-//     Set "To Email" to nurulabsarshadik65@gmail.com
-//  4. Copy your Template ID and Public Key below
-// ─────────────────────────────────────────────────────────────
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID'   // e.g. 'service_abc123'
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'  // e.g. 'template_xyz456'
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'   // e.g. 'aBcDeFgHiJkLmNoP'
-
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [status, setStatus] = useState('idle') // idle | sending | sent | error
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setStatus('sending')
-
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          from_email: form.email,
-          message: form.message,
-          to_email: 'nurulabsarshadik65@gmail.com'
-        },
-        EMAILJS_PUBLIC_KEY
-      )
-      setStatus('sent')
-      setForm({ name: '', email: '', message: '' })
-      setTimeout(() => setStatus('idle'), 4000)
-    } catch (err) {
-      console.error('EmailJS error:', err)
-      setStatus('error')
-      setTimeout(() => setStatus('idle'), 4000)
-    }
-  }
-
   return (
     <section className="section contact-section" id="contact">
       <div className="container">
         <div className="contact-header-top reveal-on-scroll">
           <h2 className="contact-section-big-title">Get In Touch</h2>
           <p className="contact-section-sub">
-            Open to internships, AI/ML research, software collaborations, and competitive programming initiatives. Feel free to reach out directly!
+            Open to internships, AI/ML research, software collaborations, and competitive programming initiatives. Email is the easiest way to reach me.
           </p>
         </div>
 
         <div className="contact-grid">
-          {/* Left - Info */}
           <div className="contact-info-col">
             <div className="contact-info">
               {contactItems.map(item => (
@@ -186,68 +140,6 @@ export default function Contact() {
               </div>
             </div>
           </div>
-
-          {/* Right - Form */}
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <h3>Send a Message</h3>
-
-            <div className="form-group">
-              <label htmlFor="contact-name">Your Name</label>
-              <input
-                id="contact-name"
-                type="text"
-                placeholder="John Doe"
-                value={form.name}
-                onChange={e => setForm({ ...form, name: e.target.value })}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="contact-email">Email Address</label>
-              <input
-                id="contact-email"
-                type="email"
-                placeholder="john@example.com"
-                value={form.email}
-                onChange={e => setForm({ ...form, email: e.target.value })}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                placeholder="Tell me about your project or opportunity..."
-                value={form.message}
-                onChange={e => setForm({ ...form, message: e.target.value })}
-                required
-                rows={5}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="btn-submit"
-              disabled={status === 'sending'}
-              style={{
-                background:
-                  status === 'sent'
-                    ? 'linear-gradient(135deg, #22c55e, #16a34a)'
-                    : status === 'error'
-                    ? 'linear-gradient(135deg, #ef4444, #dc2626)'
-                    : 'var(--gradient-hero)',
-                opacity: status === 'sending' ? 0.75 : 1,
-                cursor: status === 'sending' ? 'not-allowed' : 'pointer'
-              }}
-            >
-              {status === 'sending' && '⏳ Sending...'}
-              {status === 'sent'    && '✓ Message Sent!'}
-              {status === 'error'   && '✕ Failed — Try WhatsApp'}
-              {status === 'idle'    && 'Send Message →'}
-            </button>
-          </form>
         </div>
       </div>
     </section>

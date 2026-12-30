@@ -31,9 +31,9 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 | **About** | Personal narrative, research identity card, competitive programming profiles, and research focus grid |
 | **Education** | Academic timeline at KUET |
 | **Skills** | Interactive 28-node Canvas constellation star map — hover any node to highlight its connections |
-| **Projects** | Featured project cards with gradient banners, tech stacks, and GitHub links |
+| **Projects** | Project cards with tech stacks and GitHub links |
 | **Club Activities** | Extracurricular & community involvement |
-| **Contact** | EmailJS-powered contact form + social links |
+| **Contact** | Email, phone and social links |
 | **Resume** | Full inline resume viewer with a dedicated page route |
 
 ---
@@ -45,7 +45,6 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 - **Dual Theme Engine** — Smooth light/dark toggle, persisted in `localStorage`
 - **Scroll Reveal Animations** — `IntersectionObserver`-based animations: `reveal-on-scroll`, `reveal-left`, `reveal-right`, `reveal-scale`
 - **Floating Badges** — Animated profile image surrounded by role badges (AI/ML, Full-Stack, Niryo Robot & ROS)
-- **EmailJS Contact Form** — Real-time sending status (idle → sending → sent/error) with auto-reset
 - **Scroll-to-Top Button** — Appears on scroll, smooth UX
 - **Fully Responsive** — Mobile-first layouts across all sections
 - **SEO Ready** — Meta tags, OG tags, semantic HTML, and descriptive alt text
@@ -61,7 +60,6 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 | [React](https://react.dev) | 19 | UI library |
 | [Vite](https://vite.dev) | 8 | Build tool & dev server |
 | [React Icons](https://react-icons.github.io/react-icons/) | 5 | Icon sets (Si, Fa6) |
-| [@emailjs/browser](https://www.emailjs.com) | 4 | Client-side email sending |
 
 ### Dev & Tooling
 
@@ -94,10 +92,12 @@ Portfolio/
 │   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)
 │   │   ├── Projects.jsx     # Featured project cards
 │   │   ├── ClubActivities.jsx
-│   │   ├── Contact.jsx      # EmailJS form + social links
+│   │   ├── Contact.jsx      # Contact and social links
 │   │   ├── Footer.jsx
 │   │   ├── Resume.jsx       # Inline resume page
 │   │   └── ScrollTop.jsx    # Scroll-to-top button
+│   ├── data/
+│   │   └── resume.json      # Resume content
 │   ├── App.jsx              # Page routing, theme engine, scroll reveal observer
 │   ├── App.css
 │   ├── index.css            # Full design system — tokens, animations, components
@@ -155,28 +155,6 @@ npm run lint
 
 ---
 
-## 📧 Setting Up the Contact Form (EmailJS)
-
-The contact form uses [EmailJS](https://www.emailjs.com) to send messages directly from the browser — no backend required.
-
-1. Create a **free account** at [emailjs.com](https://www.emailjs.com)
-2. Add a **Gmail service** and copy your **Service ID**
-3. Create an **Email Template** using these variables:
-   ```
-   {{from_name}}   {{from_email}}   {{message}}
-   ```
-4. Open `src/components/Contact.jsx` and fill in your credentials:
-
-```js
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID'   // e.g. 'service_abc123'
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'  // e.g. 'template_xyz456'
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'   // e.g. 'aBcDeFgHiJkLmNoP'
-```
-
-> **Tip:** Store these as environment variables (`import.meta.env.VITE_*`) for production deployments to avoid committing credentials.
-
----
-
 ## 🎨 Design System
 
 All global styles, CSS custom properties, and component styles live in `src/index.css`.
@@ -201,12 +179,14 @@ The active theme is set by toggling `data-theme="dark"` or `data-theme="light"` 
 | Project | Stack | Description |
 |---|---|---|
 | **JudgeMate** ⚖️ | Laravel 12, PHP, MySQL | Self-hosted competitive programming judge with async queue, role-based access, live scoreboards |
-| **FitConnectPro** 💪 | Python, React, ML | Fitness platform with ML-driven activity recognition and personalized workout recommendations |
+| **FitConnectPro** | Java, Android, JavaFX, SQLite | Gym management app for Android and desktop |
 | **CampusHive** 🏫 | React, Node.js, Socket.io | Academic management platform with real-time quizzes, lab grading, and three role-based portals |
 | **Churn Prediction** 🧠 | TensorFlow, Keras, Python | ANN-based customer churn prediction with dropout regularization on real banking data |
-| **Niryo Robot** 🤖 | Python, pyniryo, ROS, OpenCV | Pick-and-place control system for Niryo One/Ned robotic arm |
+| **Niryo Robot** | Python, OpenCV, MediaPipe, pyniryo2 | Vision, gesture and voice control for the Niryo Ned robotic arm |
 | **Tiny Computer** 💻 | Digital Logic, ALU | Miniature CPU built from NOT/AND/OR gates with Booth's multiplication algorithm |
-| **GarmentGuard DB** 👔 | Laravel, MySQL | Database management system for garment industry inventory and production tracking |
+| **GarmentGuard DB** | Oracle, PL/SQL, PHP | Compliance database for garment factories |
+| **MuVi Rehab** | TypeScript, React, Python, FastAPI | EMG and webcam-based stroke rehabilitation research prototype |
+| **LightReasoner** | Python, Jupyter | Quantization tests of Qwen2.5-Math-1.5B on GSM8K |
 
 ---
 

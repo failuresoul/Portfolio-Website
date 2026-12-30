@@ -1,0 +1,171 @@
+{
+  "name": "Nurul Absar Shadik",
+  "email": "nurulabsarshadik65@gmail.com",
+  "phone": { "label": "+880 1746-109666", "href": "tel:+8801746109666" },
+  "address": "Lalon Shah Hall, KUET, Khulna, Bangladesh",
+  "profiles": [
+    { "label": "github.com/failuresoul", "url": "https://github.com/failuresoul" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/" },
+    { "label": "Kaggle", "url": "https://www.kaggle.com/nurulabsarshadik" },
+    { "label": "Codeforces", "url": "https://codeforces.com/profile/failure_soul" },
+    { "label": "CodeChef", "url": "https://www.codechef.com/users/failure_soul" },
+    { "label": "LeetCode", "url": "https://leetcode.com/u/ajolbelai_absar/" },
+    { "label": "AtCoder", "url": "https://atcoder.jp/users/failure_soul" }
+  ],
+  "summary": "Third-year Computer Science and Engineering undergraduate at KUET, interested in machine learning and large language models. Currently building an EMG and webcam-based stroke rehabilitation prototype under faculty supervision, and testing how quantization affects a small math language model. Looking for research assistant and internship roles.",
+  "education": [
+    {
+      "title": "Khulna University of Engineering & Technology (KUET)",
+      "date": "Oct 2023 – Expected 2027",
+      "subtitle": "B.Sc. in Computer Science & Engineering",
+      "note": "CGPA 3.64 / 4.00"
+    },
+    {
+      "title": "Jalalabad Cantonment Public School & College",
+      "date": "2020 – 2022",
+      "subtitle": "Higher Secondary Certificate (HSC), Science",
+      "note": "GPA 5.00 / 5.00"
+    },
+    {
+      "title": "Rukeya Khatun Lyceum School",
+      "date": "2018 – 2020",
+      "subtitle": "Secondary School Certificate (SSC), Science",
+      "note": "GPA 5.00 / 5.00, General Scholarship"
+    }
+  ],
+  "research": [
+    {
+      "title": "MuVi Rehab: EMG and vision-guided stroke rehabilitation",
+      "date": "Nov 2026 – Present",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/emg_cv_game_rehab_website" }],
+      "subtitle": "Research prototype. TypeScript, React, Python, FastAPI, MediaPipe, ESP32, Ollama",
+      "bullets": [
+        "Supervised by Dr. Muhammad Aminul Haque Akhand (KUET) and Dr. Md. Abdul Awal (University of Southern Queensland). Two-person student team with Nafis Ahammad.",
+        "Web platform where patients play nine rehabilitation games using webcam hand and arm tracking, with an optional forearm muscle sensor. Video never leaves the browser.",
+        "Game difficulty adapts to each patient through staircase and Bayesian engines, with a safety layer that can override every decision.",
+        "A local language model writes session reports in English and Bangla, and each report is checked against the recorded data."
+      ]
+    },
+    {
+      "title": "LightReasoner: quantization and math reasoning",
+      "date": "Dec 2026",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/LightReasoner" }],
+      "subtitle": "Python, Jupyter, Qwen2.5-Math-1.5B, GSM8K",
+      "bullets": [
+        "Evaluating the base and instruct versions of Qwen2.5-Math-1.5B on GSM8K at 32-bit, 16-bit, 8-bit and 4-bit precision."
+      ]
+    },
+    {
+      "title": "Research paper",
+      "date": "",
+      "links": [],
+      "subtitle": "In preparation",
+      "bullets": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "JudgeMate: competitive programming judge",
+      "date": "Jul 2026 – Sep 2026",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/JudgeMate" }],
+      "subtitle": "Laravel 12, PHP, MySQL, Tailwind CSS",
+      "bullets": [
+        "Self-hosted judge that compiles and runs C++, Python and Java submissions in background queue jobs.",
+        "Admin, problem setter and contestant roles, live scoreboards, and contest listings from Codeforces, AtCoder and CodeChef."
+      ]
+    },
+    {
+      "title": "EduCore LMS: learning management system",
+      "date": "Nov 2026 – Dec 2026",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/Educore-LMS" }],
+      "subtitle": "Java 21, Spring Boot, PostgreSQL, Docker, GitHub Actions",
+      "bullets": [
+        "Led a three-person team. Wrote the JWT authentication, error handling, user management and role dashboards.",
+        "Set up Docker, continuous integration and deployment to Render."
+      ]
+    },
+    {
+      "title": "Niryo Ned: multi-modal robot control",
+      "date": "Jul 2026 – Sep 2026",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/Niryo-Robot" }],
+      "subtitle": "Python, OpenCV, MediaPipe, pyniryo2, Raspberry Pi. Four-person course project",
+      "bullets": [
+        "Control system for a 6-axis robotic arm with vision-based pick and place that sorts objects by color.",
+        "Added hand gesture control and voice commands, including Bangla speech recognition."
+      ]
+    },
+    {
+      "title": "CampusHive: academic management platform",
+      "date": "Jun 2026 – Jul 2026",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/CampusHive" }],
+      "subtitle": "React, Node.js, Express.js, Socket.io, MySQL. Team project",
+      "bullets": [
+        "Admin, teacher and student portals with JWT login, course materials, lab report grading and live quizzes over Socket.io."
+      ]
+    },
+    {
+      "title": "FitConnectPro: gym management app",
+      "date": "Dec 2025 – Jan 2026",
+      "links": [
+        { "label": "Android", "url": "https://github.com/failuresoul/FitConnectPro_Android" },
+        { "label": "Desktop", "url": "https://github.com/failuresoul/FitConnectPro_desktop" }
+      ],
+      "subtitle": "Java, Android Studio, JavaFX, SQLite",
+      "bullets": [
+        "Android and desktop apps with separate admin, trainer and member dashboards for workout plans, meal logs, progress and messaging."
+      ]
+    },
+    {
+      "title": "GarmentGuard: factory compliance database",
+      "date": "Jul 2026",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/GarmentGuard_DB" }],
+      "subtitle": "Oracle Database, PL/SQL, PHP",
+      "bullets": [
+        "Tracks safety audits, worker salaries, grievances and certifications for garment factories across five user roles.",
+        "Uses PL/SQL procedures, functions and triggers for salary calculation, compliance scores and a grievance audit log."
+      ]
+    },
+    {
+      "title": "Customer churn prediction",
+      "date": "Jul 2025",
+      "links": [{ "label": "GitHub", "url": "https://github.com/failuresoul/Churn-Prediction-by-using-ANN" }],
+      "subtitle": "Python, TensorFlow, Keras, Scikit-learn, Pandas",
+      "bullets": [
+        "Neural network that predicts which bank customers will leave, with about 85% validation accuracy."
+      ]
+    }
+  ],
+  "skills": [
+    { "label": "Languages", "items": "Python, C++, C, Java, JavaScript, TypeScript, PHP, SQL, PL/SQL, Swift" },
+    { "label": "Machine learning", "items": "TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, OpenCV, MediaPipe, PyTorch (learning)" },
+    { "label": "Web and mobile", "items": "React, Next.js, Node.js, Express.js, FastAPI, Laravel, Spring Boot, Socket.io, Tailwind CSS, Android" },
+    { "label": "Databases", "items": "MySQL, PostgreSQL, Oracle, SQLite" },
+    { "label": "Tools", "items": "Git, GitHub Actions, Docker, Linux, Kaggle" }
+  ],
+  "achievements": [
+    { "title": "Second runner-up (3rd place)", "detail": "First Byte Datathon" },
+    { "title": "First runner-up", "detail": "Sentiment Analysis Competition by MoonLab" },
+    { "title": "Competitive programming", "detail": "Codeforces max rating 1185, CodeChef 2-star, 400+ problems solved across online judges" }
+  ],
+  "leadership": [
+    {
+      "title": "KMiNDs, KUET Machine Intelligence and Data Science Community",
+      "date": "2026 – Present",
+      "subtitle": "Assistant General Secretary",
+      "bullets": ["Help run workshops, AI study circles and machine learning competitions."]
+    },
+    {
+      "title": "SGIPC, Special Group Interested in Programming Contest",
+      "date": "2026 – Present",
+      "subtitle": "Assistant Contest Manager",
+      "bullets": ["Help with contest logistics, judge systems, test case checks and contestant support."]
+    },
+    {
+      "title": "HACK, Hardware Acceleration Club of KUET",
+      "date": "2026 – Present",
+      "subtitle": "Batch Representative (2K22)",
+      "bullets": ["Help coordinate embedded hardware events and Arduino sessions."]
+    }
+  ],
+  "languages": "Bengali (native), English (professional working proficiency), Hindi (conversational)"
+}

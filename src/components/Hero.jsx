@@ -117,7 +117,7 @@ export default function Hero({ onViewResume }) {
                 <div className="hero-stat-label">Projects</div>
               </div>
               <div className="hero-stat">
-                <div className="hero-stat-num">8+</div>
+                <div className="hero-stat-num">12+</div>
                 <div className="hero-stat-label">Languages</div>
               </div>
             </div>

@@ -2047,15 +2047,6 @@ a {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 58, 237, 0.1);
 }
 
-.project-card-banner {
-  height: 200px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .project-card-body {
   padding: 24px;
   flex: 1;
@@ -2497,15 +2488,15 @@ a {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 60px;
   align-items: start;
   margin-top: 60px;
 }
 
 .contact-info {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 24px;
 }
 
@@ -2554,84 +2545,6 @@ a {
 
 .contact-item-text a:hover {
   color: var(--accent-secondary);
-}
-
-/* Contact Form */
-.contact-form {
-  background: var(--gradient-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 36px;
-}
-
-.contact-form h3 {
-  font-size: 22px;
-  margin-bottom: 24px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 14px 18px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  transition: var(--transition);
-  outline: none;
-  resize: vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--accent-primary);
-  background: rgba(124, 58, 237, 0.05);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--text-muted);
-}
-
-.form-group textarea {
-  min-height: 120px;
-}
-
-.btn-submit {
-  width: 100%;
-  padding: 16px;
-  background: var(--gradient-hero);
-  border: none;
-  border-radius: var(--radius-sm);
-  color: white;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
-}
-
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.6);
 }
 
 /* ============================
@@ -2858,76 +2771,6 @@ a {
   box-sizing: border-box;
 }
 
-.cv-action-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cv-doc-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: rgba(124, 58, 237, 0.08);
-  border: 1px solid rgba(124, 58, 237, 0.22);
-  border-radius: 50px;
-  font-family: var(--font-sans);
-  transition: all 0.3s ease;
-}
-
-[data-theme="light"] .cv-doc-badge {
-  background: rgba(109, 40, 217, 0.06);
-  border-color: rgba(109, 40, 217, 0.18);
-}
-
-.cv-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  display: inline-block;
-  animation: cvDotPulse 2s infinite ease-in-out;
-}
-
-@keyframes cvDotPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
-}
-
-.cv-doc-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #e2e0f8;
-  letter-spacing: 0.2px;
-}
-
-[data-theme="light"] .cv-doc-name {
-  color: #1e293b;
-}
-
-.cv-doc-pill {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: rgba(124, 58, 237, 0.18);
-  color: #c084fc;
-  font-family: var(--font-mono);
-}
-
-[data-theme="light"] .cv-doc-pill {
-  background: rgba(109, 40, 217, 0.1);
-  color: #6d28d9;
-}
-
-.cv-action-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .cv-back-btn {
   display: inline-flex;
   align-items: center;
@@ -2945,20 +2788,11 @@ a {
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.cv-back-btn .cv-btn-icon {
-  flex-shrink: 0;
-  transition: transform 0.22s ease;
-}
-
 .cv-back-btn:hover {
   border-color: #a855f7;
   color: #ffffff;
   background: rgba(168, 85, 247, 0.16);
   box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
-}
-
-.cv-back-btn:hover .cv-btn-icon {
-  transform: translateX(-3px);
 }
 
 [data-theme="light"] .cv-back-btn {
@@ -2992,19 +2826,10 @@ a {
   box-shadow: 0 4px 18px rgba(124, 58, 237, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
 }
 
-.cv-print-btn .cv-btn-icon {
-  flex-shrink: 0;
-  transition: transform 0.22s ease;
-}
-
 .cv-print-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 26px rgba(124, 58, 237, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
   filter: brightness(1.08);
-}
-
-.cv-print-btn:hover .cv-btn-icon {
-  transform: translateY(2px);
 }
 
 /* Responsive adjustment for action bar */
@@ -3015,9 +2840,6 @@ a {
 }
 
 @media (max-width: 680px) {
-  .cv-action-center {
-    display: none;
-  }
   .cv-action-inner {
     gap: 8px;
     padding: 10px 14px;
@@ -3140,6 +2962,7 @@ a {
 }
 
 .cv-entry-org {
+  font-family: Georgia, 'Times New Roman', Times, serif;
   font-size: 11pt;
   font-weight: 700;
   color: #000;
@@ -3161,6 +2984,21 @@ a {
 
 .cv-right {
   text-align: right;
+}
+
+.cv-profiles {
+  margin-top: 6px;
+}
+
+.cv-entry-links {
+  display: inline-flex;
+  gap: 12px;
+  font-size: 9.5pt;
+}
+
+.cv-entry-links a {
+  color: #333;
+  border-bottom: 1px solid #aaa;
 }
 
 /* ── Project name + tech stack on same line ── */
@@ -4017,10 +3855,6 @@ a {
   }
 
   /* Contact */
-  .contact-form {
-    padding: 24px 20px;
-  }
-
   .contact-item {
     padding: 14px 16px;
   }
@@ -4276,10 +4110,6 @@ a {
     font-size: 12.5px;
   }
 
-  .contact-form {
-    padding: 18px 14px;
-  }
-
   .social-link {
     width: 38px;
     height: 38px;
@@ -4450,8 +4280,8 @@ a {
   /* ── Entries ── */
   .cv-entry {
     margin-bottom: 10px !important;
-    page-break-inside: auto;
-    break-inside: auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
   .cv-entry-row {
@@ -4556,8 +4386,8 @@ a {
   .cv-entry {
     orphans: 3;
     widows: 3;
-    page-break-inside: auto;
-    break-inside: auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
   .cv-bullets {
