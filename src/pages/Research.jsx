@@ -1,13 +1,12 @@
 import resume from '../data/resume.json'
 import isFilled from '../data/isFilled'
 import page from '../styles/page.module.css'
-import usePageTitle from '../usePageTitle'
+import PageMeta from '../components/PageMeta'
 
 export default function Research() {
-  usePageTitle('Research')
-
   return (
     <div className={page.page}>
+      <PageMeta title="Research" />
       <h1 className={page.title}>Research</h1>
       {resume.research.map((item) => (
         <article key={item.title} className={page.entry}>

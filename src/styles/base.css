@@ -24,6 +24,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: 80px; /* height of the sticky header plus some space */
 }
 
 body {

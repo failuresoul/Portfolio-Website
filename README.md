@@ -94,6 +94,7 @@ Portfolio/
 │   │   ├── About.jsx        # Narrative, identity card, research focus grid
 │   │   ├── Education.jsx    # Academic timeline
 │   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)
+│   │   ├── Readme.jsx       # Renders a sanitized GitHub README
 │   │   ├── ProjectCard.jsx  # One project; ProjectGrid lays the cards out
 │   │   ├── ClubActivities.jsx
 │   │   ├── Contact.jsx      # Contact and social links

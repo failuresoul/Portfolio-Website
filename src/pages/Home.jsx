@@ -6,13 +6,12 @@ import Hero from '../components/Hero'
 import ScrollTop from '../components/ScrollTop'
 import SelectedProjects from '../components/SelectedProjects'
 import Skills from '../components/Skills'
-import usePageTitle from '../usePageTitle'
+import PageMeta from '../components/PageMeta'
 
 export default function Home() {
-  usePageTitle()
-
   return (
     <>
+      <PageMeta />
       <Hero />
       <About />
       <Education />

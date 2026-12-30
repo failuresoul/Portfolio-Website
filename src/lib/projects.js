@@ -18,6 +18,7 @@ function merge(entry) {
       : [],
     language: repo?.language ?? null,
     topics: repo?.topics ?? [],
+    hasReadme: repo?.hasReadme ?? false,
     stars: repo?.stargazers_count ?? null,
     updatedAt: repo?.pushed_at ?? null,
     // Entries without a description are kept in the list but not shown on the site

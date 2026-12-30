@@ -1,6 +1,6 @@
 import resume from '../data/resume.json'
 import isFilled from '../data/isFilled'
-import usePageTitle from '../usePageTitle'
+import PageMeta from '../components/PageMeta'
 
 function printResume() {
   // Force desktop-width viewport so mobile/tablet prints like a laptop
@@ -61,10 +61,9 @@ function Entry({ title, date, subtitle, note, links = [], bullets = [] }) {
 }
 
 export default function Resume() {
-  usePageTitle('Resume')
-
   return (
     <div className="cv-page">
+      <PageMeta title="Resume" />
       <div className="cv-action-bar no-print">
         <div className="cv-action-inner">
           <button className="cv-print-btn" onClick={printResume}>Print or save as PDF</button>

@@ -43,6 +43,12 @@
   font-size: var(--size-14);
 }
 
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
 .entry {
   display: grid;
   gap: var(--space-3);

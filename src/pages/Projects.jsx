@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import ProjectGrid from '../components/ProjectGrid'
 import { getListedProjects } from '../lib/projects'
 import page from '../styles/page.module.css'
-import usePageTitle from '../usePageTitle'
+import PageMeta from '../components/PageMeta'
 import styles from './Projects.module.css'
 
 const projects = getListedProjects()
@@ -10,7 +10,6 @@ const categories = [...new Set(projects.map((project) => project.category))]
 const toParam = (category) => category.toLowerCase()
 
 export default function Projects() {
-  usePageTitle('Projects')
   const [searchParams] = useSearchParams()
   const param = searchParams.get('category')?.toLowerCase()
   // An unknown category in the URL shows everything
@@ -28,6 +27,7 @@ export default function Projects() {
 
   return (
     <div className={page.page}>
+      <PageMeta title="Projects" />
       <h1 className={page.title}>Projects</h1>
 
       <nav aria-label="Filter by category">

@@ -1,0 +1,140 @@
+.readme {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: var(--size-16);
+}
+
+.readme > * + * {
+  margin-top: var(--space-4);
+}
+
+.readme :is(h3, h4, h5, h6) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.readme > :is(h3, h4, h5, h6) {
+  margin-top: var(--space-8);
+}
+
+.readme > :first-child {
+  margin-top: 0;
+}
+
+.readme h3 {
+  font-size: var(--size-28);
+}
+
+.readme h4 {
+  font-size: var(--size-22);
+}
+
+.readme h5 {
+  font-size: var(--size-18);
+}
+
+.readme h6 {
+  font-size: var(--size-16);
+}
+
+.readme a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.readme a:hover {
+  color: var(--color-accent-hover);
+}
+
+.readme :is(a, summary, pre, table):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.readme :is(ul, ol) {
+  padding-left: var(--space-6);
+}
+
+.readme li + li {
+  margin-top: var(--space-1);
+}
+
+.readme li > :is(ul, ol, p, pre) {
+  margin-top: var(--space-2);
+}
+
+.readme img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--corner);
+  vertical-align: middle;
+}
+
+.readme code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--color-surface);
+  font-family: var(--font-code);
+  font-size: 0.875em;
+}
+
+.readme pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--corner);
+  background: var(--color-surface);
+  line-height: 1.5;
+}
+
+.readme pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--size-14);
+}
+
+/* Wide tables scroll on their own instead of widening the page */
+.readme table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--size-14);
+}
+
+.readme :is(th, td) {
+  min-width: 100px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  overflow-wrap: normal;
+  text-align: left;
+  vertical-align: top;
+}
+
+.readme th {
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+.readme blockquote {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.readme hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.readme summary {
+  cursor: pointer;
+}
+
+.readme details > * + * {
+  margin-top: var(--space-3);
+}
