@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { preview } from 'vite'
 import { launchBrowser } from './browser.mjs'
 
-const MAX_PAGES = 2
+const MAX_PAGES = 1
 const root = fileURLToPath(new URL('..', import.meta.url))
 const { name, pdf } = JSON.parse(await readFile(new URL('../src/data/resume.json', import.meta.url), 'utf8'))
 

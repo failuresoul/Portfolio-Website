@@ -10,12 +10,14 @@ import { getProject } from '../lib/projects'
 import { getPublicationGroups, getPublicationMeta } from '../lib/publications'
 import styles from './Resume.module.css'
 
-// Only the summary, education, skills, languages and project bullets are written for the CV.
+// Only the summary, education, skills, languages and bullets are written for the CV.
 // Everything else comes from the same files as the rest of the site.
+const publications = getPublicationGroups().flatMap((group) => group.items)
+const research = resume.cvResearch.flatMap(({ id, bullets }) => {
+  const item = publications.find((publication) => publication.id === id)
+  return item ? [{ ...item, bullets }] : []
+})
 const projects = resume.cvProjects.map(({ slug, bullets }) => ({ ...getProject(slug), bullets }))
-const publications = getPublicationGroups()
-const papers = publications.filter((group) => group.status !== 'Shared task').flatMap((group) => group.items)
-const sharedTasks = publications.find((group) => group.status === 'Shared task')?.items ?? []
 const cpProfiles = getCpProfiles().filter((profile) => ['Codeforces', 'CodeChef'].includes(profile.platform))
 
 const join = (parts, separator = ' · ') => parts.filter(isFilled).join(separator)
@@ -30,21 +32,29 @@ function Section({ title, children }) {
   )
 }
 
-function Entry({ title, date, meta, url, children }) {
+function Entry({ title, aside, meta, metaAside, url, bullets = [], children }) {
   return (
     <div className={styles.entry}>
       <div className={styles.head}>
         <h3>{title}</h3>
-        {date && <p className={styles.date}>{date}</p>}
+        {aside && <p className={styles.aside}>{aside}</p>}
       </div>
       {(meta || url) && (
-        <p className={styles.meta}>
-          {meta}
-          {meta && url && ' · '}
-          {url && <a href={url}>{withoutProtocol(url)}</a>}
-        </p>
+        <div className={styles.head}>
+          <p className={styles.meta}>
+            {meta}
+            {meta && url && ' · '}
+            {url && <a href={url}>{withoutProtocol(url)}</a>}
+          </p>
+          {metaAside && <p className={styles.aside}>{metaAside}</p>}
+        </div>
       )}
       {children}
+      {bullets.length > 0 && (
+        <ul>
+          {bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+        </ul>
+      )}
     </div>
   )
 }
@@ -65,11 +75,10 @@ export default function Resume() {
 
       <header className={styles.header}>
         <h1>{resume.name}</h1>
-        <p>
-          <a href={`mailto:${resume.email}`}>{resume.email}</a> · <a href={resume.phone.href}>{resume.phone.label}</a>{' '}
-          · {resume.address}
-        </p>
-        <ul className={styles.profiles}>
+        <ul className={styles.contact}>
+          <li><a href={`mailto:${resume.email}`}>{resume.email}</a></li>
+          <li><a href={resume.phone.href}>{resume.phone.label}</a></li>
+          <li>{resume.address}</li>
           {resume.profiles.map((url) => (
             <li key={url}><a href={url}>{withoutProtocol(url)}</a></li>
           ))}
@@ -85,27 +94,26 @@ export default function Resume() {
 
       <Section title="Education">
         {resume.education.map((item) => (
-          <Entry key={item.school} title={item.school} date={join([item.start, item.end], ' – ')} meta={join([item.degree, item.grade])} />
+          <Entry
+            key={item.school}
+            title={item.school}
+            aside={join([item.start, item.end], ' – ')}
+            meta={join([item.degree, item.grade])}
+            metaAside={item.place}
+          />
         ))}
       </Section>
 
       <Section title="Research">
-        {papers.map((item) => {
+        {research.map((item) => {
           const authors = item.authors.filter(isFilled)
           return (
-            <Entry key={item.id} title={item.title} meta={getPublicationMeta(item)} url={item.links.code}>
-              {authors.length > 0 && <p><Authors names={authors} /></p>}
-              {isFilled(item.summary) && <p>{item.summary}</p>}
+            <Entry key={item.id} title={item.title} aside={getPublicationMeta(item)} url={item.links.code} bullets={item.bullets}>
+              {authors.length > 0 && <p className={styles.meta}><Authors names={authors} /></p>}
             </Entry>
           )
         })}
-        {sharedTasks.length > 0 && (
-          <Entry title="Shared task participation">
-            <ul>
-              {sharedTasks.map((item) => <li key={item.id}>{item.title}</li>)}
-            </ul>
-          </Entry>
-        )}
+        <p className={styles.line}><strong>Shared tasks:</strong> {resume.cvSharedTasks}</p>
       </Section>
 
       <Section title="Projects">
@@ -113,14 +121,11 @@ export default function Resume() {
           <Entry
             key={project.slug}
             title={project.title}
-            date={isFilled(project.period) && project.period}
-            meta={project.stack.join(', ')}
+            aside={isFilled(project.period) && project.period}
+            meta={join([project.role, project.stack.join(', ')])}
             url={project.repoLinks[0]?.url}
-          >
-            <ul>
-              {project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-            </ul>
-          </Entry>
+            bullets={project.bullets}
+          />
         ))}
       </Section>
 
@@ -128,33 +133,31 @@ export default function Resume() {
         {resume.skills.map((group) => (
           <p key={group.label}><strong>{group.label}:</strong> {group.items}</p>
         ))}
+        <p><strong>Spoken languages:</strong> {resume.languages}</p>
       </Section>
 
       <Section title="Leadership">
         {experience.map((entry) => (
-          <Entry key={entry.org} title={entry.title} date={`${entry.start} – ${entry.end}`} meta={entry.org}>
-            <p>{entry.summary}</p>
-          </Entry>
+          <div key={entry.org} className={`${styles.head} ${styles.row}`}>
+            <p><strong>{entry.title}</strong>, {entry.org}</p>
+            <p className={styles.aside}>{entry.start} – {entry.end}</p>
+          </div>
         ))}
       </Section>
 
       <Section title="Achievements">
-        <ul>
-          {achievements.map((item) => (
-            <li key={item.event}>
-              <strong>{item.title}</strong>, {join([item.event, item.year], ', ')}
-            </li>
-          ))}
-          {cpProfiles.map((profile) => (
-            <li key={profile.platform}>
-              <strong>{profile.platform}</strong>, maximum rating {profile.maxRating}, {profile.solved} problems solved
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title="Languages">
-        <p>{resume.languages}</p>
+        {achievements.map((item) => (
+          <div key={item.event} className={`${styles.head} ${styles.row}`}>
+            <p><strong>{item.title}</strong>, {item.event}</p>
+            <p className={styles.aside}>{item.year}</p>
+          </div>
+        ))}
+        <p>
+          <strong>Competitive programming</strong>,{' '}
+          {cpProfiles
+            .map((profile) => `${profile.platform} maximum rating ${profile.maxRating} (${profile.solved} solved)`)
+            .join('; ')}
+        </p>
       </Section>
     </article>
   )
