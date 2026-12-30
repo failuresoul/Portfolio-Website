@@ -3,6 +3,7 @@ import resume from '../data/resume.json'
 import styles from './Footer.module.css'
 
 const icons = { github: FaGithub, linkedin: FaLinkedinIn, email: FaEnvelope }
+const links = resume.home.links.filter((link) => link.id in icons)
 
 // Set at build time in vite.config.js, as YYYY-MM-DD
 const buildDate = __BUILD_DATE__
@@ -18,7 +19,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <ul className={styles.links}>
-          {resume.home.footer.links.map((link) => {
+          {links.map((link) => {
             const Icon = icons[link.id]
             return (
               <li key={link.id}>

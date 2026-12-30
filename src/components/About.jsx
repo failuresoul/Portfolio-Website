@@ -1,7 +1,6 @@
 import { Fragment } from 'react'
 import { SiCodechef, SiLeetcode } from 'react-icons/si'
 import atcoderLogo from '../assets/atcoder_logo.png'
-import { label as nowLabel, text as nowText } from '../data/now.json'
 import resume from '../data/resume.json'
 import RichText from './RichText'
 
@@ -126,9 +125,9 @@ export default function About() {
               <div className="card-status-block">
                 <div className="status-indicator">
                   <span className="live-status-dot" />
-                  <span className="status-label">{nowLabel}</span>
+                  <span className="status-label">{card.status.label}</span>
                 </div>
-                <div className="status-target">{nowText}</div>
+                <div className="status-target">{card.status.text}</div>
               </div>
 
               <div className="card-bottom-actions">

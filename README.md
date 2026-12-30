@@ -19,7 +19,7 @@
 
 ## ✨ Overview
 
-A modern, high-performance personal portfolio built from the ground up with **React 19** and **Vite 8**. Every section is hand-crafted to tell the story of an aspiring AI/ML researcher and full-stack developer — from a dynamic hero with a typewriter effect to an interactive constellation star map of skills.
+A modern, high-performance personal portfolio built from the ground up with **React 19** and **Vite 8**. Every section is hand-crafted to tell the story of an aspiring AI/ML researcher and full-stack developer.
 
 ---
 
@@ -27,7 +27,7 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 
 | Section | Description |
 |---|---|
-| **Hero** | Animated name entrance, typewriter role cycling, floating skill badges, and key stats |
+| **Hero** | Name, short introduction, current work, links and photo |
 | **About** | Personal narrative, research identity card, competitive programming profiles, and research focus grid |
 | **Education** | Academic timeline at KUET |
 | **Skills** | Interactive 28-node Canvas constellation star map — hover any node to highlight its connections |
@@ -40,11 +40,9 @@ A modern, high-performance personal portfolio built from the ground up with **Re
 
 ## 🚀 Features
 
-- **Typewriter Effect** — Cycles through roles: AI/ML Researcher, NLP/LLM/VLM Explorer, Niryo Robot Explorer, Full-Stack Developer, Generative AI Builder, Competitive Programmer
 - **Interactive Constellation Map** — 28 tech nodes drawn on an HTML5 Canvas with animated starfield background, constellation edges, and hover-to-highlight behavior
 - **Dual Theme Engine** — Smooth light/dark toggle, persisted in `localStorage`
 - **Scroll Reveal Animations** — `IntersectionObserver`-based animations: `reveal-on-scroll`, `reveal-left`, `reveal-right`, `reveal-scale`
-- **Floating Badges** — Animated profile image surrounded by role badges (AI/ML, Full-Stack, Niryo Robot & ROS)
 - **Scroll-to-Top Button** — Appears on scroll, smooth UX
 - **Fully Responsive** — Mobile-first layouts across all sections
 - **SEO Ready** — Meta tags, OG tags, semantic HTML, and descriptive alt text
@@ -90,7 +88,7 @@ Portfolio/
 │   ├── components/
 │   │   ├── Layout.jsx       # Header, page content, footer
 │   │   ├── Header.jsx       # Navigation, theme toggle, mobile menu
-│   │   ├── Hero.jsx         # Typewriter hero, floating badges, stats
+│   │   ├── Hero.jsx         # Name, introduction, links and photo
 │   │   ├── About.jsx        # Narrative, identity card, research focus grid
 │   │   ├── Education.jsx    # Academic timeline
 │   │   ├── Skills.jsx       # Canvas constellation star map (28 nodes)

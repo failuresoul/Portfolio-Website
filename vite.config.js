@@ -29,7 +29,8 @@ const dataFile = (name) => fileURLToPath(new URL(`./src/data/${name}`, import.me
 // Provides the output of scripts/fetch-github.mjs to src/lib/github.js as two modules, so the long
 // READMEs are only downloaded when a page needs them. A fresh clone has only the snapshot.
 function githubData() {
-  const ids = ['#github-data', '#github-readmes']
+  // No "#" in these names: in development they become URLs, and browsers drop everything after it
+  const ids = ['virtual:github-data', 'virtual:github-readmes']
   return {
     name: 'github-data',
     resolveId: (id) => (ids.includes(id) ? `\0${id}` : undefined),

@@ -280,77 +280,29 @@
   "languages": "Bengali (native), English (professional working proficiency), Hindi (conversational)",
   "home": {
     "description": "Nurul Absar Shadik, Computer Science and Engineering undergraduate at KUET. Projects and research in machine learning, language models and full-stack development.",
-    "hero": {
-      "status": "Available for Research & Opportunities",
-      "greeting": "Hi, I'm",
-      "nameLines": [
-        [
-          "Nurul",
-          "Absar"
-        ],
-        [
-          "Shadik"
-        ]
-      ],
-      "rolePrefix": "I am an ",
-      "roles": [
-        "AI/ML Researcher",
-        "NLP, LLM & VLM Explorer",
-        "Niryo Robot Explorer",
-        "Full-Stack Developer",
-        "Generative AI Builder",
-        "Competitive Programmer"
-      ],
-      "headline": "CSE Student at KUET · AI/ML Researcher · Full-Stack Developer",
-      "subtitle": [
-        "Exploring ",
-        {
-          "strong": "Artificial Intelligence, Machine Learning, NLP, LLMs, VLMs, Generative AI, and Niryo Robotics"
-        },
-        " while building intelligent, scalable, and impactful systems."
-      ],
-      "focus": [
-        "🤖 AI / ML",
-        "💬 NLP & LLMs",
-        "👁️ VLMs",
-        "🦾 Niryo Robot",
-        "🌐 Full-Stack Dev"
-      ],
-      "projectsButton": "View My Work →",
-      "resumeButton": "📄 My Resume",
-      "stats": [
-        {
-          "value": "400+",
-          "label": "Problems Solved"
-        },
-        {
-          "value": "20+",
-          "label": "Projects"
-        },
-        {
-          "value": "12+",
-          "label": "Languages"
-        }
-      ],
-      "imageAlt": "Nurul Absar Shadik - AI/ML Researcher & Full Stack Developer",
-      "badges": [
-        {
-          "icon": "🧠",
-          "title": "AI/ML Researcher",
-          "subtitle": "NLP · LLM · VLM"
-        },
-        {
-          "icon": "💻",
-          "title": "Full-Stack Developer",
-          "subtitle": "React · Node · Laravel"
-        },
-        {
-          "icon": "🦾",
-          "title": "Niryo Robot & ROS",
-          "subtitle": "6-Axis Arm · Vision"
-        }
-      ]
-    },
+    "intro": "CSE undergraduate at KUET working on LLM safety, Bangla NLP and efficient models, and the full-stack tools around them.",
+    "links": [
+      {
+        "id": "github",
+        "label": "GitHub",
+        "href": "https://github.com/failuresoul"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "href": "mailto:nurulabsarshadik65@gmail.com"
+      },
+      {
+        "id": "scholar",
+        "label": "Google Scholar",
+        "href": "TODO: Google Scholar profile URL"
+      }
+    ],
     "about": {
       "title": "About Me",
       "headline": [
@@ -455,7 +407,11 @@
             "label": "LinkedIn",
             "url": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
           }
-        ]
+        ],
+        "status": {
+          "label": "Currently Exploring",
+          "text": "NLP, LLMs, VLMs & Niryo Robotics"
+        }
       },
       "focus": {
         "title": "Research Focus",
@@ -739,25 +695,6 @@
           "id": "email",
           "href": "mailto:nurulabsarshadik65@gmail.com",
           "label": "Email"
-        }
-      ]
-    },
-    "footer": {
-      "links": [
-        {
-          "id": "github",
-          "label": "GitHub",
-          "href": "https://github.com/failuresoul"
-        },
-        {
-          "id": "linkedin",
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
-        },
-        {
-          "id": "email",
-          "label": "Email",
-          "href": "mailto:nurulabsarshadik65@gmail.com"
         }
       ]
     }
